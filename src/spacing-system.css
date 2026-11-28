@@ -19,21 +19,14 @@
 .pillars{margin:20px 0}
 .pillars>div{margin:16px 0}
 .benefit-grid,.values-grid{gap:16px}
-.visual-story{padding:72px 0}
-.story-grid{grid-template-rows:220px 220px;gap:12px}
-.story-copy h2{margin-bottom:12px}
 .sponsor-grid{gap:55px}
 .sponsor-art{height:340px}
 .coach-card{padding:29px;min-height:295px}
 .coach-card small{margin-top:31px}
-.teach-preview{padding:66px 0}
-.teach-preview-grid{gap:52px}
-.teach-preview-grid>div:first-child{height:330px}
 .cta{padding:46px 55px}
 .cta h2{margin-bottom:8px}
 footer{padding-top:56px}
 .footer-grid{padding-bottom:42px;gap:42px}
-.detail-hero,.editorial-hero,.pathway-hero,.service-hero,.sponsor-page-hero,.guide-hero{padding:48px 0}
 .content-grid,.service-grid,.contact-grid,.application-grid,.sponsor-form-grid{gap:55px}
 .course-facts>.container{min-height:78px}
 .prose h3{margin-top:29px}
@@ -62,7 +55,6 @@ footer{padding-top:56px}
 @media(max-width:900px){
  .section{padding:60px 0}
  .mission-grid,.split,.content-grid,.application-grid,.contact-grid,.service-grid,.sponsor-form-grid{gap:38px}
- .story-grid{grid-template-rows:auto 205px 205px}
 }
 @media(max-width:600px){
  .page-hero{padding:27px 0 25px}
@@ -78,15 +70,10 @@ footer{padding-top:56px}
  .mission-grid,.split,.content-grid,.application-grid,.contact-grid,.service-grid,.sponsor-form-grid{gap:25px}
  .mission-img>img,.rounded-img{height:270px}
  .quote{bottom:10px}
- .visual-story{padding:42px 0}
- .story-grid{grid-template-rows:auto repeat(4,150px);gap:8px}
  .sponsor-grid{gap:20px}
  .sponsor-art{height:190px}
  .coach-card{padding:22px;min-height:235px}
  .coach-card small{margin-top:20px}
- .teach-preview{padding:42px 0}
- .teach-preview-grid{gap:21px}
- .teach-preview-grid>div:first-child{height:200px}
  .cta{padding:27px 20px}
  .cta h2{margin-bottom:6px}
  footer{padding-top:40px}

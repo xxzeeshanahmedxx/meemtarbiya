@@ -4,7 +4,6 @@ import {ArrowRight, BookOpen, Brain, Check, ChevronRight, Clock, Facebook, Globe
 import './styles.css';
 import './expansion.css';
 import './mobile-polish.css';
-import './plain-image-overrides.css';
 import './signature-system.css';
 import './spacing-system.css';
 import './carousel.css';

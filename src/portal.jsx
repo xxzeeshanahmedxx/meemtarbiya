@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Clock, Video } from 'lucide-react';
 import logo from './assets/meem-logo.webp';
 import { courseById, timeZone, weeklyTimes } from '../shared/timetable.js';
