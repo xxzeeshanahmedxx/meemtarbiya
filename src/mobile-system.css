@@ -35,11 +35,11 @@
     overscroll-behavior: contain;
   }
 
-  .content-grid,.profile-grid,.service-grid,.sponsor-form-grid,.checkout-grid,.contact-grid,.application-grid,.split {
+  .content-grid,.profile-grid,.service-grid,.sponsor-form-grid,.contact-grid,.application-grid,.split {
     min-width: 0;
   }
 
-  .content-grid > *,.profile-grid > *,.service-grid > *,.sponsor-form-grid > *,.checkout-grid > *,.contact-grid > *,.application-grid > *,.split > * {
+  .content-grid > *,.profile-grid > *,.service-grid > *,.sponsor-form-grid > *,.contact-grid > *,.application-grid > *,.split > * {
     min-width: 0;
   }
 
@@ -223,10 +223,6 @@
 
   .detail-sponsor {
     padding: 24px 20px 0;
-  }
-
-  .save-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   /* Forms and catalogue controls */
@@ -468,6 +464,3 @@
 }
 .course-facts small,.module-accordion summary small{color:#526764!important}
 @media(max-width:900px){.mobile-action-bar>a:not(.primary){color:#526764!important}}
-
-/* Account pages no longer reserve half the screen for a decorative placeholder. */
-.auth-page{grid-template-columns:minmax(0,1fr)}

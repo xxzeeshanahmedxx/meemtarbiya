@@ -80,7 +80,6 @@ function MobileBar(){return <nav className="mobile-action-bar" aria-label="Quick
 function Footer(){return <footer><div className="container footer-grid"><div className="foot-brand"><Link to="/" className="brand light"><img src={logo} width="192" height="192" alt="Meem Tarbiya circular logo"/><span className="brand-name">MEEM TARBIYA</span></Link><p>Meem Academy’s online learning initiative—deepening faith, developing skills and nurturing purposeful lives.</p><div className="socials"><a href="https://www.facebook.com/share/1M8GLrJVLb/" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook/></a><a href="https://www.instagram.com/meemschoolsystem" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram/></a><a href="https://youtube.com/@meemschoolsystem" target="_blank" rel="noreferrer" aria-label="YouTube"><Youtube/></a></div></div><div><h4>Explore</h4><Link to="/courses">All courses</Link><Link to="/about-us">About Meem</Link><Link to="/faculty">Our faculty</Link><Link to="/coaching">Coaching</Link><Link to="/blog">Insights & articles</Link></div><div><h4>Support</h4><Link to="/sponsor-a-student">Sponsor a student</Link><Link to="/faq">FAQs</Link><Link to="/become-instructor">Teach with us</Link><Link to="/contact-us">Contact us</Link></div><div><h4>Get in touch</h4><a href="https://maps.app.goo.gl/EM1sRZowANPgKGLA8" target="_blank" rel="noreferrer"><p className="contact"><MapPin/> Commercial Market, Campus View, Plot 7/255, Johar Town, Lahore 54600</p></a><a href="tel:+923197301071"><p className="contact"><Phone/> +92 319 730 1071</p></a><a href="mailto:tarbiyahonline@meemacademy.org"><p className="contact"><Mail/> tarbiyahonline@meemacademy.org</p></a></div></div><div className="container copyright"><span>© 2026 Meem Tarbiya. All rights reserved.</span><span><Link to="/privacy-policy">Privacy</Link> · <Link to="/terms">Terms</Link> · <Link to="/accessibility">Accessibility</Link> · <Link to="/site-map">Sitemap</Link></span></div></footer>}
 
 function SectionHead({eyebrow,title,text,center=false}){return <div className={'section-head '+(center?'center':'')}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{text&&<p>{text}</p>}</div>}
-function displayCategory(name){return name}
 const courseImageAlt={
  '223':'Seerah and Case Studies cover with a teal book and compass beside a winding desert path',
  '221':'Nazra Quran Majeed cover with a closed teal Quran resting on a wooden rehal',
@@ -102,7 +101,31 @@ const courseImageAlt={
  '200':'Quranic Tafseer cover with a closed teal Quran on a wooden rehal and crystalline forms'
 };
 function CourseVisual({course}){const tone=course.category.toLowerCase().replaceAll(' ','-');return <div className={'course-visual '+tone}><img src={course.image} width="800" height="450" alt={courseImageAlt[course.id]} loading="lazy" decoding="async"/></div>}
-function CourseCard({course,compact=false}){return <article className={'course-card '+(compact?'compact-course-card':'')}><Link to={'/course-details/'+course.id} className="course-img"><CourseVisual course={course}/></Link><div className="course-body">{compact?<div className={'status-text '+(course.open?'open':'closed')}>{course.open?'Open':'Closed'}</div>:<div className="card-kicker"><span className="category">{displayCategory(course.category)}</span><span className={'status-text '+(course.open?'open':'closed')}>{course.open?'Open':'Closed'}</span></div>}<Link to={'/course-details/'+course.id}><h3>{course.title}</h3></Link>{course.age&&<div className="age-label">{course.age}</div>}{!compact&&<p>{course.description}</p>}<div className="course-meta">{!compact&&<><span>{course.level}</span><span><Clock/> {course.lesson}</span></>}<span><BookOpen/> {course.duration}</span><span><Globe2/> {course.language}</span></div><div className="course-foot"><div><small>Monthly fee</small><strong><Money value={course.price}/></strong></div><Link to={'/course-details/'+course.id} className="card-action">{course.open?'View course':'View details'} <ArrowRight/></Link></div></div></article>}
+function CourseCard({ course, compact = false }) {
+  const detailPath = `/course-details/${course.id}`;
+  const statusClass = course.open ? 'status-text open' : 'status-text closed';
+  const statusLabel = course.open ? 'Open' : 'Closed';
+  return <article className={'course-card ' + (compact ? 'compact-course-card' : '')}>
+    <Link to={detailPath} className="course-img"><CourseVisual course={course}/></Link>
+    <div className="course-body">
+      {compact ? <div className={statusClass}>{statusLabel}</div> : <div className="card-kicker">
+        <span className="category">{course.category}</span>
+        <span className={statusClass}>{statusLabel}</span>
+      </div>}
+      <Link to={detailPath}><h3>{course.title}</h3></Link>
+      {course.age && <div className="age-label">{course.age}</div>}
+      {!compact && <p>{course.description}</p>}
+      <div className="course-meta">
+        {!compact && <><span>{course.level}</span><span><Clock/> {course.lesson}</span></>}
+        <span><BookOpen/> {course.duration}</span><span><Globe2/> {course.language}</span>
+      </div>
+      <div className="course-foot">
+        <div><small>Monthly fee</small><strong><Money value={course.price}/></strong></div>
+        <Link to={detailPath} className="card-action">{course.open ? 'View course' : 'View details'} <ArrowRight/></Link>
+      </div>
+    </div>
+  </article>;
+}
 
 function CourseCarousel(){const groups=[
  {title:'Featured',tone:'carousel-featured',items:courses.filter(c=>c.category!=='STEM'&&c.category!=='Arabic Language')},
@@ -130,7 +153,57 @@ function Courses(){const [filter,setFilter]=useState('All'),[level,setLevel]=use
 
 function PageHero({eyebrow,title,text}){const concise=String(text||'').trim().split(/\s+/).slice(0,12).join(' ');return <section className="page-hero"><div className="pattern"></div><div className="container"><span className="eyebrow light-eye">{eyebrow}</span><h1>{title}</h1><p>{concise}</p></div></section>}
 
-function CourseDetail({id}){const c=courses.find(x=>x.id===id);const related=c?courses.filter(x=>x.id!==c.id&&(x.category===c.category||x.featured===c.featured)).slice(0,3):[];if(!c)return <NotFound/>;return <main><PageHero eyebrow={displayCategory(c.category)} title={courseHeroTitles[c.id]} text={`Guided ${c.category} learning with clear outcomes and expert support.`}/><section className="course-facts"><div className="container"><div><small>Level</small><b>{c.level}</b></div><div><small>Course duration</small><b>{c.duration}</b></div><div><small>Lecture duration</small><b>{c.lesson}</b></div><div><small>Language</small><b>{c.language}</b></div></div></section><section className="section"><div className="container content-grid"><article className="prose"><SectionHead eyebrow="Course overview" title="Learn with clarity and purpose"/><p>{c.overview}</p>{c.sessions&&<div className="source-highlight"><b>Program structure</b><span>{c.sessions}</span></div>}<div className="curriculum"><h3>Course curriculum</h3>{c.modules.map((x,i)=><details className="module-accordion" key={x} open={i===0}><summary><span>{String(i+1).padStart(2,'0')}</span><b>{x}</b><small>{i===0?'Foundation':'Core module'}</small><ChevronRight/></summary><p>Explore key concepts through guided teaching, discussion, practice and reflection.</p></details>)}</div>{c.books&&<div className="book-list"><h3>Recommended reading</h3>{c.books.map((b,i)=><div key={b}><span>{i+1}</span>{b}</div>)}</div>}<h3>Course requirements</h3><div className="requirements"><div><Wifi/><b>Reliable internet</b><p>WiFi or cellular data with sufficient speed for live sessions.</p></div><div><Languages/><b>Language readiness</b><p>Basic English or Urdu understanding for effective communication.</p></div><div><Monitor/><b>Connected device</b><p>Mobile, laptop or tablet ready for the virtual classroom.</p></div></div><div className="detail-sponsor"><div><span className="eyebrow">Make a difference</span><h3>Sponsor a student</h3><p>Give the gift of education and help make quality learning accessible to a deserving student.</p><Link to="/sponsor-a-student" className="btn primary">Sponsor now <Heart/></Link></div><img src={sponsor} width="684" height="684" loading="lazy" decoding="async" alt="A person passing a stack of green books, a notebook and a pencil to a learner"/></div></article><CourseSelection course={c}><Money value={c.price}/></CourseSelection></div></section><section className="section sage related-section"><div className="container"><SectionHead eyebrow="Continue learning" title="Related Courses" text="Explore programs connected to this learning pathway."/><div className="course-grid">{related.map(x=><CourseCard key={x.id} course={x}/>)}</div></div></section></main>}
+function CourseDetail({ id }) {
+  const course = courses.find(candidate => candidate.id === id);
+  if (!course) return <NotFound/>;
+  const related = courses.filter(candidate => candidate.id !== id && (
+    candidate.category === course.category || candidate.featured === course.featured
+  )).slice(0, 3);
+
+  return <main>
+    <PageHero eyebrow={course.category} title={courseHeroTitles[id]} text={`Guided ${course.category} learning with clear outcomes and expert support.`}/>
+    <section className="course-facts"><div className="container">
+      <div><small>Level</small><b>{course.level}</b></div>
+      <div><small>Course duration</small><b>{course.duration}</b></div>
+      <div><small>Lecture duration</small><b>{course.lesson}</b></div>
+      <div><small>Language</small><b>{course.language}</b></div>
+    </div></section>
+    <section className="section"><div className="container content-grid">
+      <article className="prose">
+        <SectionHead eyebrow="Course overview" title="Learn with clarity and purpose"/>
+        <p>{course.overview}</p>
+        {course.sessions && <div className="source-highlight"><b>Program structure</b><span>{course.sessions}</span></div>}
+        <div className="curriculum"><h3>Course curriculum</h3>
+          {course.modules.map((title, index) => <details className="module-accordion" key={title} open={index === 0}>
+            <summary><span>{String(index + 1).padStart(2, '0')}</span><b>{title}</b><small>{index === 0 ? 'Foundation' : 'Core module'}</small><ChevronRight/></summary>
+            <p>Explore key concepts through guided teaching, discussion, practice and reflection.</p>
+          </details>)}
+        </div>
+        {course.books && <div className="book-list"><h3>Recommended reading</h3>
+          {course.books.map((book, index) => <div key={book}><span>{index + 1}</span>{book}</div>)}
+        </div>}
+        <h3>Course requirements</h3>
+        <div className="requirements">
+          <div><Wifi/><b>Reliable internet</b><p>WiFi or cellular data with sufficient speed for live sessions.</p></div>
+          <div><Languages/><b>Language readiness</b><p>Basic English or Urdu understanding for effective communication.</p></div>
+          <div><Monitor/><b>Connected device</b><p>Mobile, laptop or tablet ready for the virtual classroom.</p></div>
+        </div>
+        <div className="detail-sponsor">
+          <div><span className="eyebrow">Make a difference</span><h3>Sponsor a student</h3>
+            <p>Give the gift of education and help make quality learning accessible to a deserving student.</p>
+            <Link to="/sponsor-a-student" className="btn primary">Sponsor now <Heart/></Link>
+          </div>
+          <img src={sponsor} width="684" height="684" loading="lazy" decoding="async" alt="A person passing a stack of green books, a notebook and a pencil to a learner"/>
+        </div>
+      </article>
+      <CourseSelection course={course}><Money value={course.price}/></CourseSelection>
+    </div></section>
+    <section className="section sage related-section"><div className="container">
+      <SectionHead eyebrow="Continue learning" title="Related Courses" text="Explore programs connected to this learning pathway."/>
+      <div className="course-grid">{related.map(candidate => <CourseCard key={candidate.id} course={candidate}/>)}</div>
+    </div></section>
+  </main>;
+}
 
 function About(){return <main><PageHero eyebrow="Who we are" title="About Meem" text="Purposeful online education rooted in guidance, character and useful skills."/>
 <section className="section"><div className="container about-mission-copy"><SectionHead eyebrow="Meem Academy · Meem Tarbiya" title="Learning that shapes the whole person"/><p className="lead">Meem Tarbiya is the online learning initiative of Meem Academy, bringing purposeful education to learners through live, guided programs.</p><p>Our courses connect Quran and Seerah, Arabic, Islamic Studies, school subjects, STEM, and life skills with the questions and responsibilities of modern life.</p><p>Our mission is to nurture a global community of learners who understand Divine guidance deeply, embody Prophetic character, and use their knowledge and skills to benefit the world.</p><div className="mission-callout">Knowledge should become character, clarity and beneficial action.</div></div></section>
@@ -185,6 +258,9 @@ function SiteMap(){const groups=[
 function NotFound(){return <main className="not-found"><span>404</span><h1>This page isn’t here</h1><p>Let’s help you find the right path.</p><div><Link to="/" className="btn primary">Return home</Link><Link to="/courses" className="btn outline">Explore courses</Link></div></main>}
 
 function App(){const [path,setPath]=useState(location.pathname);useEffect(()=>{const f=()=>setPath(location.pathname);addEventListener('popstate',f);addEventListener('routechange',f);return()=>{removeEventListener('popstate',f);removeEventListener('routechange',f)}},[]);useEffect(()=>{const course=path.startsWith('/course-details/')&&courses.find(c=>path.endsWith('/'+c.id));const person=path.startsWith('/faculty/')&&faculty.find(f=>path.endsWith('/'+f.id));const post=path.startsWith('/blog-details/')&&blogs.find(b=>path.endsWith('/'+b.id));const labels={'/':'Learn with Purpose','/courses':'All Courses','/about-us':'About Us','/faculty':'Our Faculty','/blog':'Insights','/contact-us':'Contact Us','/coaching':'Coaching','/admissions':'Admissions','/login':'Log in','/sign-up':'Create an account','/learn':'My Class','/teach':'My Teaching Class'};document.title=`${course?course.title:person?person.name:post?post.title:labels[path]||'Meem Tarbiya'} — Meem Tarbiya`;const meta=document.querySelector('meta[name="description"]');if(meta)meta.content=course?course.description:post?post.excerpt:person?person.about:'Purposeful online learning by Meem Academy for faith, character and useful skills.';let canonical=document.querySelector('link[rel="canonical"]');if(!canonical){canonical=document.createElement('link');canonical.rel='canonical';document.head.appendChild(canonical)}canonical.href=location.origin+path},[path]);useEffect(()=>{const script=document.createElement('script');script.type='application/ld+json';script.id='meem-schema';script.textContent=JSON.stringify({'@context':'https://schema.org','@type':'EducationalOrganization',name:'Meem Academy',alternateName:'Meem Tarbiya',url:location.origin,email:'tarbiyahonline@meemacademy.org',address:{'@type':'PostalAddress',addressLocality:'Lahore',addressCountry:'PK'}});document.head.appendChild(script);return()=>script.remove()},[]);let page;
+ if (['/login', '/sign-up', '/forget-password', '/checkout-payment', '/learn', '/teach'].includes(path)) {
+   return <Portal key={path} path={path}/>;
+ }
  if(path==='/')page=<Home/>;
  else if(path==='/courses')page=<Courses/>;
  else if(path==='/about-us')page=<About/>;
@@ -201,14 +277,11 @@ function App(){const [path,setPath]=useState(location.pathname);useEffect(()=>{c
  else if(path==='/terms')page=<LegalPage type="terms"/>;
  else if(path==='/privacy-policy')page=<LegalPage type="privacy"/>;
  else if(path==='/accessibility')page=<Accessibility/>;
- else if(['/login','/sign-up','/forget-password','/checkout-payment','/learn','/teach'].includes(path)) page=<Portal key={path} path={path}/>;
  else if(path==='/faq')page=<FAQ/>;
  else if(path==='/site-map')page=<SiteMap/>;
  else if(path.startsWith('/course-details/'))page=<CourseDetail id={path.split('/').pop()}/>;
  else if(path.startsWith('/blog-details/'))page=<BlogDetail id={path.split('/').pop()}/>;
  else page=<NotFound/>;
- const bare=['/login','/sign-up','/forget-password','/checkout-payment','/learn','/teach'].includes(path);
- if(bare) return page;
  const publicPage=<><Header/>{page}<MobileBar/><Footer/></>;
  if(['/privacy-policy','/terms','/accessibility','/contact-us','/faq'].includes(path)) return publicPage;
  return <PublicClassGate key={path}>{publicPage}</PublicClassGate>;}
