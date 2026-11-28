@@ -17,7 +17,7 @@ npm run academy -- courses
 npm run academy -- teacher teacher@example.org 221 "Teacher name"
 ```
 
-The command prints the teacher’s login and generated password. Running it again for the same assignment keeps the password. After verifying an account holder’s identity, `npm run academy -- reset EMAIL` creates a single-use, 15-minute password recovery link. The owner tool defaults to the local preview. For a hosted Worker set `MEEMTARBIYA_ORIGIN` to its HTTPS origin and `MEEMTARBIYA_ADMIN_KEY` in the owner’s shell.
+The command prints the teacher’s login and generated password. Running it again for the same assignment keeps the password. After verifying an account holder’s identity, `npm run academy -- reset EMAIL` creates a single-use, 15-minute password recovery link. The owner tool defaults to the local preview. In production, set `MEEMTARBIYA_ORIGIN=https://courses.catdevelopers.com` and `MEEMTARBIYA_ADMIN_KEY` in the owner’s shell.
 
 ## Hosting the classroom
 
