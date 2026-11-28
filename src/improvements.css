@@ -1,5 +1,5 @@
 /* Full-width homepage course carousel panels */
-.course-carousels{width:100vw;margin-left:calc(50% - 50vw)}.course-carousels .carousel-group{width:100%;border-left:0;border-right:0;border-radius:0;padding:30px clamp(22px,4vw,76px)}.course-carousels .carousel-heading,.course-carousels .carousel-track{width:100%}.course-carousels .carousel-slide{flex:0 0 360px}
+.course-carousels{width:100%}.course-carousels .carousel-group{width:100%;border-left:0;border-right:0;border-radius:0;padding:30px clamp(22px,4vw,76px)}.course-carousels .carousel-heading,.course-carousels .carousel-track{width:100%;max-width:1768px;margin-left:auto;margin-right:auto}.course-carousels .carousel-slide{flex:0 0 360px}
 @media(max-width:900px){.course-carousels .carousel-slide{flex-basis:42%}}
 @media(max-width:600px){.course-carousels .carousel-group{padding:18px 17px}.course-carousels .carousel-slide{flex-basis:86%}}
 
@@ -35,9 +35,17 @@ h1,h2,h3,h4,h5,h6{text-transform:none!important}.eyebrow,.category,.status-text,
 
 /* Keep the top crop at 192px on the desktop artwork and 96px on mobile. */
 .home-banner,.home-banner picture{display:block;width:100%;line-height:0}
+.home-banner{position:relative;overflow:hidden;background:#145d7e}
+.home-banner::before,.home-banner::after{content:'';position:absolute;top:0;bottom:0;width:max(0px,calc((100% - 2048px)/2));pointer-events:none;z-index:0}
+.home-banner::before{left:0;background:linear-gradient(180deg,#0f4f69,#145c7c 35%,#16658a 70%,#166286)}
+.home-banner::after{right:0;background:linear-gradient(180deg,#93875c,#c4a88b 35%,#c4a184 70%,#ba9175)}
+.home-banner picture{position:relative;z-index:1}
+@media (min-width:2144px){.home-banner img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}}
 .home-banner img {
   display: block;
   width: 100%;
+  max-width: 2048px;
+  margin-inline: auto;
   height: auto;
   aspect-ratio: 2048 / 792;
   object-fit: cover;
