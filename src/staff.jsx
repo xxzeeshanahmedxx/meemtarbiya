@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, CatalogPending, useCatalog } from './catalog.jsx';
 import { Inbox } from './inbox.jsx';
 import logo from './assets/meem-logo.webp';
-import './staff.css';
+<!-- staff.css rules are now in layout.css -->
 
 const tabs = { courses: 'Courses', faculty: 'Faculty', inbox: 'Forms inbox', walkthrough: 'Classroom walkthrough' };
 const weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];

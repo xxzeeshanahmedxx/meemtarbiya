@@ -10,7 +10,6 @@ import { CurrencyProvider, CurrencySelect, Money } from './currency.jsx';
 import { SchoolForm } from './forms.jsx';
 import { coachingServices } from '../shared/forms.js';
 import { Portal, CourseSelection, PublicClassGate } from './portal.jsx';
-import './portal.css';
 import logo from './assets/meem-logo.webp';
 import homeHeroDesktop from './assets/home-hero-desktop.webp';
 import homeHeroMobile from './assets/home-hero-mobile.webp';
