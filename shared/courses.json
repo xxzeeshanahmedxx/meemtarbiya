@@ -9,7 +9,6 @@
     "lesson": "60 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": true,
     "sessions": "208 lectures · 104 Makki + 104 Madani",
@@ -62,7 +61,6 @@
     "lesson": "50 min",
     "language": "English / Urdu",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": true,
     "schedule": [
@@ -147,7 +145,6 @@
     "lesson": "50 min",
     "language": "Arabic",
     "price": "2,999",
-    "groupPrice": "12,500",
     "featured": true,
     "open": true,
     "schedule": [
@@ -182,7 +179,6 @@
     "lesson": "40 min",
     "language": "English",
     "price": "1,000",
-    "groupPrice": "4,000",
     "open": true,
     "schedule": [
       {
@@ -214,7 +210,6 @@
     "lesson": "30 min",
     "language": "English",
     "price": "1,000",
-    "groupPrice": "5,000",
     "open": true,
     "schedule": [
       {
@@ -246,7 +241,6 @@
     "lesson": "60 min",
     "language": "English / Urdu",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": false,
     "schedule": [
@@ -280,7 +274,6 @@
     "lesson": "60 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": false,
     "sessions": "208 lectures · 104 Makki + 104 Madani",
@@ -324,7 +317,6 @@
     "lesson": "40 min",
     "language": "Urdu",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [
       {
@@ -358,7 +350,6 @@
     "lesson": "40 min",
     "language": "Urdu",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [
       {
@@ -392,7 +383,6 @@
     "lesson": "40 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [
       {
@@ -426,7 +416,6 @@
     "lesson": "40 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [
       {
@@ -460,7 +449,6 @@
     "lesson": "40 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [
       {
@@ -495,7 +483,6 @@
     "lesson": "40 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [
       {
@@ -530,7 +517,6 @@
     "lesson": "40 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "open": false,
     "schedule": [],
     "description": "Develop grammar, vocabulary, reading, writing, pronunciation and confident public speaking.",
@@ -554,7 +540,6 @@
     "lesson": "60 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": false,
     "sessions": "208 lectures · 104 Makki + 104 Madani",
@@ -593,7 +578,6 @@
     "lesson": "50 min",
     "language": "Arabic",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": false,
     "schedule": [
@@ -628,7 +612,6 @@
     "lesson": "50 min",
     "language": "Arabic",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": false,
     "schedule": [
@@ -665,7 +648,6 @@
     "lesson": "60 min",
     "language": "English",
     "price": "5,999",
-    "groupPrice": "25,000",
     "featured": true,
     "open": false,
     "schedule": [
