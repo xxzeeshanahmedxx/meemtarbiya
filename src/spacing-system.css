@@ -1,0 +1,106 @@
+/* Compact, consistent rhythm across banners, sections, cards and media panels. */
+.page-hero{padding:48px 0 44px}
+.page-hero .container{gap:0}
+.page-hero .eyebrow{margin:0 0 8px}
+.page-hero .container>h1{height:auto;min-height:0;margin:0 auto 10px;font-size:43px;line-height:1.06}
+.page-hero .container>p{height:auto;min-height:0;margin:0 auto;font-size:14px;line-height:1.5}
+.section{padding:72px 0}
+.section-head{margin-bottom:30px}
+.section-head .eyebrow{margin-bottom:10px}
+.section-head h2{font-size:38px;margin-bottom:10px;line-height:1.08}
+.section-head p{line-height:1.55}
+.course-grid{gap:18px}
+.course-body{padding:19px}
+.course-body h3{margin:7px 0 8px}
+.course-body>p{margin-bottom:13px}
+.center-button{margin-top:28px}
+.mission-grid,.split{gap:55px}
+.mission-img>img,.rounded-img{height:470px}
+.pillars{margin:20px 0}
+.pillars>div{margin:16px 0}
+.benefit-grid,.values-grid{gap:16px}
+.visual-story{padding:72px 0}
+.story-grid{grid-template-rows:220px 220px;gap:12px}
+.story-copy h2{margin-bottom:12px}
+.sponsor-grid{gap:55px}
+.sponsor-art{height:340px}
+.coach-card{padding:29px;min-height:295px}
+.coach-card small{margin-top:31px}
+.teach-preview{padding:66px 0}
+.teach-preview-grid{gap:52px}
+.teach-preview-grid>div:first-child{height:330px}
+.cta{padding:46px 55px}
+.cta h2{margin-bottom:8px}
+footer{padding-top:56px}
+.footer-grid{padding-bottom:42px;gap:42px}
+.detail-hero,.editorial-hero,.pathway-hero,.service-hero,.sponsor-page-hero,.guide-hero{padding:48px 0}
+.content-grid,.service-grid,.contact-grid,.application-grid,.sponsor-form-grid{gap:55px}
+.course-facts>.container{min-height:78px}
+.prose h3{margin-top:29px}
+.curriculum{margin-top:32px}
+.module{padding:15px 0}
+.detail-sponsor{margin-top:36px}
+.profile-grid{gap:55px}
+.profile-photo{height:430px}
+.topic-list{margin-bottom:38px}
+.article-body{padding-top:40px;padding-bottom:72px}
+.article-cover{height:400px}
+.article-body article{padding:40px 55px}
+.blog-grid{gap:20px}
+.blog-card>div{padding:19px}
+.newsletter{padding:52px 0}
+.admissions-steps{gap:12px}
+.admissions-steps>div{padding:25px}
+.admissions-steps h2{margin:22px 0 8px}
+.admissions-cta{padding:38px;margin-top:25px}
+.faculty-grid{gap:18px}
+.faculty-card>div:last-child{padding:16px}
+.faculty-photo{height:235px}
+.filterbar{margin-bottom:25px}
+.catalog-tools{margin-bottom:14px}
+.not-found{min-height:62vh;padding:45px}
+@media(max-width:900px){
+ .section{padding:60px 0}
+ .mission-grid,.split,.content-grid,.application-grid,.contact-grid,.service-grid,.sponsor-form-grid{gap:38px}
+ .story-grid{grid-template-rows:auto 205px 205px}
+}
+@media(max-width:600px){
+ .page-hero{padding:27px 0 25px}
+ .page-hero .eyebrow{margin-bottom:6px}
+ .page-hero .container>h1{height:auto;min-height:0;font-size:28px;line-height:1.06;margin-bottom:7px}
+ .page-hero .container>p{height:auto;min-height:0;font-size:11px;line-height:1.42;width:92%}
+ .section{padding:40px 0}
+ .section-head{margin-bottom:22px}
+ .section-head .eyebrow{margin-bottom:7px}
+ .section-head h2{font-size:27px;margin-bottom:7px}
+ .section-head p{font-size:12px;line-height:1.5}
+ .course-grid,.faculty-grid,.blog-grid,.coaching-grid{gap:12px}
+ .mission-grid,.split,.content-grid,.application-grid,.contact-grid,.service-grid,.sponsor-form-grid{gap:25px}
+ .mission-img>img,.rounded-img{height:270px}
+ .quote{bottom:10px}
+ .visual-story{padding:42px 0}
+ .story-grid{grid-template-rows:auto repeat(4,150px);gap:8px}
+ .sponsor-grid{gap:20px}
+ .sponsor-art{height:190px}
+ .coach-card{padding:22px;min-height:235px}
+ .coach-card small{margin-top:20px}
+ .teach-preview{padding:42px 0}
+ .teach-preview-grid{gap:21px}
+ .teach-preview-grid>div:first-child{height:200px}
+ .cta{padding:27px 20px}
+ .cta h2{margin-bottom:6px}
+ footer{padding-top:40px}
+ .footer-grid{gap:23px;padding-bottom:28px}
+ .faculty-photo{height:170px}
+ .profile-photo{height:330px}
+ .profile-grid{gap:25px}
+ .article-body{padding-top:28px;padding-bottom:48px}
+ .article-cover{height:220px}
+ .article-body article{padding:23px 0}
+ .newsletter{padding:38px 0}
+ .admissions-steps>div{padding:21px}
+ .admissions-cta{padding:28px 18px;margin-top:18px}
+ .catalog-tools{margin-bottom:10px}
+ .filterbar{margin-bottom:19px}
+ .not-found{padding:32px 18px}
+}

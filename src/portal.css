@@ -1,0 +1,52 @@
+.class-page, .class-loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 64px);
+  background: var(--sage);
+}
+.class-panel {
+  width: min(100%, 510px);
+  padding: clamp(24px, 5vw, 48px);
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+.class-panel h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 16px; }
+.class-panel .eyebrow { color: var(--gold-ink); }
+.class-panel p, .class-times { color: var(--text); line-height: 1.65; }
+.class-brand, .class-brand span, .class-when, .class-form-help { display: flex; align-items: center; gap: 10px; }
+.class-brand { justify-content: space-between; margin-bottom: 34px; font-weight: 700; }
+.class-brand img { width: 36px; height: 36px; }
+.class-link, .class-form-help a, .class-form-foot a { color: var(--green); text-decoration: underline; }
+.class-link { border: 0; background: none; min-height: 40px; }
+.class-when svg { flex: none; }
+.class-form, .class-form > label { display: grid; gap: 8px; }
+.class-form { gap: 18px; }
+.class-form > label { font-weight: 600; }
+.class-form input:not([type=checkbox]), .class-form select {
+  width: 100%; min-width: 0; min-height: 46px; border: 1px solid #97afb3;
+  border-radius: 7px; background: white; color: var(--ink); padding: 9px 12px;
+}
+.class-form-help { justify-content: space-between; flex-wrap: wrap; font-size: 13px; }
+.class-form-foot { margin: 24px 0 0; font-size: 14px; }
+.class-note, .class-times { background: var(--sage); padding: 14px 16px; border-radius: 8px; }
+.class-times { margin: 18px 0; font-size: 13px; }
+.class-times ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.class-times p { margin: 6px 0 0; }
+.class-form .class-times, .class-form p { margin: 0; }
+.class-panel [role=alert], #enrollment [role=alert] { color: #8b281d; }
+.class-page button:disabled, #enrollment button:disabled { cursor: default; box-shadow: none; transform: none; background: #e4eceb; color: #435d60; }
+.class-page button:focus-visible, .class-page a:focus-visible, #enrollment button:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+.room-panel { width: min(100%, 820px); }
+.class-videos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.class-tile { position: relative; border-radius: 10px; overflow: hidden; background: var(--ink); }
+.class-tile video { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; }
+.class-tile span, .class-tile button { position: absolute; left: 8px; bottom: 8px; padding: 3px 8px; background: #102f34; color: white; font-size: 13px; border-radius: 4px; }
+.class-tile button { top: 8px; bottom: auto; }
+.room-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.room-controls button { min-height: 44px; padding: 8px 14px; color: var(--ink); border: 1px solid var(--line); background: var(--sage); border-radius: 7px; }
+.room-controls button:last-child { color: #8b281d; }
+@media (min-width: 901px) { .nav .mobile-class-login { display: none; } }
+@media (max-width: 900px) { .content-grid > #enrollment { grid-row: 1; } }
