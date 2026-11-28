@@ -33,18 +33,18 @@ h1,h2,h3,h4,h5,h6{text-transform:none!important}.eyebrow,.category,.status-text,
 .mission-support{max-width:720px;margin:10px 0 24px;color:var(--text);line-height:1.75}.mission-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}.mission-callout{margin:25px 0 12px;padding:17px 20px;border-left:3px solid var(--gold);background:var(--warm);color:var(--teal);font-size:20px;line-height:1.4}.about-mission-copy p{max-width:760px;line-height:1.8}
 @media(max-width:600px){.mission-support{font-size:12px;line-height:1.65}.mission-actions{flex-direction:column}.mission-actions .btn{width:100%}.mission-callout{font-size:17px;padding:14px 16px}}
 
-/* Trim the space above the artwork, keeping its full width and bottom edge. */
+/* Trim both edges equally while keeping the full width of each banner. */
 .home-banner,.home-banner picture{display:block;width:100%;line-height:0}
 .home-banner img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2048 / 960;
+  aspect-ratio: 2048 / 768;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center;
 }
 @media (max-width: 600px) {
-  .home-banner img { aspect-ratio: 1312 / 1584; }
+  .home-banner img { aspect-ratio: 1312 / 1488; }
 }
 
 .mission-copy-only{grid-template-columns:minmax(0,760px);justify-content:center}.about-mission-copy{max-width:780px}.pillars>div>span svg{width:24px;height:24px}
