@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, CatalogPending, useCatalog } from './catalog.jsx';
+import { Inbox } from './inbox.jsx';
 import logo from './assets/meem-logo.webp';
 import './staff.css';
 
-const tabs = { courses: 'Courses', faculty: 'Faculty', walkthrough: 'Classroom walkthrough' };
+const tabs = { courses: 'Courses', faculty: 'Faculty', inbox: 'Forms inbox', walkthrough: 'Classroom walkthrough' };
 const weekdays = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const courseLabel = c => c.title + (c.age ? ` · ${c.age}` : '');
 const timeLabel = ms => new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit' }).format(ms) + ' PKT';
@@ -120,15 +121,16 @@ export function Staff({ user, onLogout }) {
   if (!ready) return <CatalogPending/>;
   return <main className="staff-page"><header className="staff-bar"><div><img src={logo} width="38" height="38" alt=""/><strong>Meem Tarbiya</strong></div>
     <button type="button" className="class-link" onClick={onLogout}>Log out</button></header><div className="staff-shell">
-    <span className="eyebrow">School staff · {user.name}</span><h1>School workspace</h1><p>Update the school catalog or open a practice classroom. Saved edits appear on the site without a redeploy.</p>
+    <span className="eyebrow">School staff · {user.name}</span><h1>School workspace</h1><p>Update the catalog, answer form submissions or open a practice classroom.</p>
     <nav className="staff-nav" aria-label="School workspace">{Object.entries(tabs).map(([key,label])=><button key={key} type="button" disabled={busy} aria-current={tab===key?'page':undefined} onClick={()=>{setTab(key);history.replaceState(null,'','#'+key);setNotice('');setError('');}}>{label}</button>)}</nav>
     <div aria-live="polite">{notice && <p className="class-note">{notice}</p>}{(error||catalogError) && <p role="alert">{error||catalogError}</p>}</div>
     {tab==='courses' && course && <section className="staff-card"><label className="staff-picker">Choose a course<select disabled={busy} value={course.id} onChange={e=>{setCourseId(e.target.value);setNotice('');}}>{courses.map(c=><option key={c.id} value={c.id}>{courseLabel(c)} · #{c.id}</option>)}</select></label>
       <CourseEditor key={course.id+':'+reload} course={course} faculty={faculty} run={run} busy={busy} hasLogin={status?.teachingLogins.includes(course.id)}/></section>}
     {tab==='faculty' && person && <section className="staff-card"><label className="staff-picker">Choose an instructor<select disabled={busy} value={person.id} onChange={e=>{setFacultyId(e.target.value);setNotice('');}}>{faculty.map(f=><option key={f.id} value={f.id}>{f.name}</option>)}</select></label>
       <FacultyEditor key={person.id+':'+reload} person={person} courses={courses} run={run} busy={busy}/></section>}
+    {tab==='inbox' && <Inbox/>}
     <div hidden={tab!=='walkthrough'} className="staff-card">{status ? <Walkthrough window={status.window} busy={busy} run={run}/> : <p role="status">Loading walkthrough status…</p>}</div>
-    <footer className="staff-footer"><button type="button" disabled={busy} className="class-link" onClick={()=>run(async()=>{await refresh();setReload(n=>n+1);},'Latest records loaded.')}>Reload saved data</button>
+    <footer className="staff-footer">{tab!=='inbox' && <button type="button" disabled={busy} className="class-link" onClick={()=>run(async()=>{await refresh();setReload(n=>n+1);},'Latest records loaded.')}>Reload saved data</button>}
       <a href="/docs/site-connections.html" target="_blank" rel="noreferrer">Site connections map ↗</a></footer>
   </div></main>;
 }

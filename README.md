@@ -6,7 +6,9 @@ Students sign up at `/sign-up`, select one open course, and return to `/learn`. 
 
 In **School workspace → Courses**, change a fee, weekly meeting or instructor, save, then open **View course**. **Faculty** edits the directory and the instructor name shown on assigned courses. The initial school assignments are examples, not verified staffing. A profile can appear on several course pages; each teacher login is scoped to one course. After changing an assignment, check **Teacher login**. A previous teacher loses access; if there is no available login for the new instructor, staff can issue one there.
 
-In **Classroom walkthrough**, choose **Prepare walkthrough**. Keep this staff tab open. In a different browser profile, log in as Demo Teacher and start the class. On a phone or third profile, log in as Demo Student, select *School walkthrough*, and join. Have the teacher end class. The 30-minute practice window can be prepared again; each run resets the practice logins and enrollment. This hidden course never changes public fees, rosters or timetables. The five public inquiry forms are local previews and do not deliver submissions.
+In **Classroom walkthrough**, choose **Prepare walkthrough**. Keep this staff tab open. In a different browser profile, log in as Demo Teacher and start the class. On a phone or third profile, log in as Demo Student, select *School walkthrough*, and join. Have the teacher end class. The 30-minute practice window can be prepared again; each run resets the practice logins and enrollment. This hidden course never changes public fees, rosters or timetables.
+
+Submit a sample message on `/contact-us`, then open **School workspace → Forms inbox** (`/staff#inbox`) and select **Refresh inbox**. Contact inquiries, instructor applications, coaching requests, sponsorship interests and newsletter signups are stored privately in D1. Expand a submission, use **Reply by email** to open your mail app, then **Mark as handled**. Handled items can be reopened. Newsletter signups are recorded once per email address; the site does not send email notifications or newsletter campaigns.
 
 ## Run locally
 

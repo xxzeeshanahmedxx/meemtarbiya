@@ -28,4 +28,9 @@
 .staff-credentials section,.staff-secret { flex:1; min-width:0; padding:14px; border:1px solid var(--line); border-radius:9px; overflow-wrap:anywhere; }
 .staff-credentials { margin:14px 0; }.staff-page button:disabled { opacity:.6; cursor:wait; }
 .record-page .page-hero .container>h1 { height:auto; min-height:2.1em; overflow:visible; overflow-wrap:anywhere; }
+.inbox-item { border-top:1px solid var(--line); padding:8px 0; overflow-wrap:anywhere; }
+.inbox-item time { display:block; color:var(--text); font-size:.85rem; font-weight:400; }
+.inbox-item dl { margin:10px 0 18px; }
+.inbox-item dt { font-weight:700; }
+.inbox-item dd { margin:0 0 10px; white-space:pre-wrap; }
 @media(max-width:550px) { .staff-row { grid-template-columns:1fr; }.staff-credentials { flex-direction:column; }.staff-nav button { flex:1; }.staff-footer { align-items:flex-start; } }

@@ -76,6 +76,62 @@ test('migrate existing accounts, edit the school catalog and run an isolated cla
   await request('staff/course',{...edit,version:detached.version},staff);
   assert.equal((await request('me',null,teacher)).data.user.courseId,'221');
 
+  await t.test('public forms reach only the staff inbox and survive retries', async () => {
+    const contact = { kind:'contact', requestId:crypto.randomUUID(), email:'Family@example.invalid', name:'Sample family',
+      phone:'+92 300 000 0000', subject:'Admissions', message:'A question about registration.' };
+    const submit = (kind, fields = {}, status = 200) => request('forms', { ...contact, kind, requestId:crypto.randomUUID(), ...fields }, '', status);
+    const inbox = async (params = '') => (await request('staff/inbox' + params, null, staff)).data;
+
+    await Promise.all([request('forms',contact), request('forms',contact)]);
+    await request('forms',{...contact,message:'Different content, same request ID'},'',409);
+    await submit('instructor',{firstName:'Demo',lastName:'Applicant',area:'Arabic Language',experience:'3-5 years',message:''});
+    await submit('coaching',{service:'business-and-life',message:'Help me plan my goals.'});
+    await submit('sponsorship',{courseId:'223'});
+    await submit('sponsorship',{courseId:'',message:''});
+    const subscribe = email => submit('newsletter',{email});
+    await Promise.all([subscribe('Reader@example.invalid'), subscribe('reader@example.invalid')]);
+    const { items } = await inbox();
+    assert.equal(items.length,6);
+    const inquiry = items.find(i => i.kind === 'contact');
+    assert.equal(inquiry.email,'family@example.invalid');
+    assert.deepEqual(inquiry.details,{name:contact.name,phone:contact.phone,subject:contact.subject,message:contact.message});
+    assert.equal(items.find(i=>i.kind==='instructor').details.lastName,'Applicant');
+    assert.equal(items.find(i=>i.kind==='coaching').details.service,'Business & Life Coaching');
+    assert.match(items.find(i=>i.details.courseId==='223').details.course,/Seerah & Case Studies/);
+    assert.ok(items.find(i=>i.kind==='sponsorship' && i.details.courseId==='').details.course);
+    const signup = items.find(i=>i.kind==='newsletter');
+    assert.deepEqual(signup.details,{});
+    const handled = { id:signup.id, handled:true };
+    for (const [cookie,status] of [['',401],[student,403],[teacher,403]]) {
+      await request('staff/inbox',null,cookie,status);
+      await request('staff/inbox',handled,cookie,status);
+    }
+    await request('staff/inbox',handled,staff);
+    await request('staff/inbox',handled,staff);
+    await subscribe('READER@example.invalid');
+    assert.equal((await inbox('?kind=newsletter')).items.length,0);
+    assert.deepEqual((await inbox('?kind=newsletter&status=handled')).items,[signup]);
+    await request('staff/inbox',{id:signup.id,handled:false},staff);
+    assert.deepEqual((await inbox('?kind=newsletter')).items,[signup]);
+
+    await submit('contact',{message:'  '},400);
+    await submit('contact',{email:'one@example.invalid,two@example.invalid'},400);
+    await submit('instructor',{firstName:'Demo',lastName:'Applicant',area:'Unknown area',experience:'3-5 years'},400);
+    await submit('coaching',{service:'not-offered'},400);
+    await submit('sponsorship',{courseId:'school-demo'},400);
+    await submit('newsletter',{requestId:'invalid'},400);
+    assert.equal((await inbox()).items.length,6);
+    assert.ok(!JSON.stringify(await publicCatalog()).includes('family@example.invalid'));
+
+    // Older records stay reachable when another submission arrives between pages.
+    const seed = db.prepare('INSERT INTO form_submissions(request_id,kind,email,details,received_at) VALUES(?,?,?,?,?)');
+    await db.batch(Array.from({length:20},()=>seed.bind(crypto.randomUUID(),'contact',contact.email,'{}',Date.now())));
+    const first = await inbox('?kind=contact');
+    assert.equal(first.items.length,20);
+    await submit('contact',{message:'A later question'});
+    assert.deepEqual((await inbox('?kind=contact&before='+first.next)).items,[inquiry]);
+  });
+
   const demo=(await request('staff/demo',{},staff)).data;
   await request('staff/demo',{},staff,409);
   const [demoTeacher,demoStudent]=await Promise.all(demo.credentials.map(async c=>(await request('login',c)).cookie));

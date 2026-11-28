@@ -67,6 +67,10 @@ function Brand({ children, linkHome = false }) {
   return <div className="class-brand">{linkHome ? <a href="/">{name}</a> : name}{children}</div>;
 }
 
+function inboxHash(homePath) {
+  return homePath === '/staff' && location.hash === '#inbox' ? '#inbox' : '';
+}
+
 function AuthForm({ mode, intended, recovery }) {
   const signup = mode === '/sign-up';
   const reset = mode === '/forget-password';
@@ -88,7 +92,7 @@ function AuthForm({ mode, intended, recovery }) {
         try { await api('select', { courseId: intended.id }); }
         catch { return location.replace('/learn' + query); }
       }
-      location.replace(result.home);
+      location.replace(result.home + inboxHash(result.home));
     } catch (e) { setError(e.message); setBusy(false); }
   }
   return <main className="class-page"><section className="class-panel auth-panel">
@@ -178,8 +182,11 @@ export function Portal({ path }) {
       try {
         const value = await api('me');
         if (!active) return;
-        if (!value.user && privatePage) return location.replace('/login' + courseQuery(intended?.id));
-        if (value.user && path !== '/forget-password' && path !== home(value.user)) return location.replace(home(value.user) + (!value.user.courseId ? courseQuery(intended?.id) : ''));
+        if (!value.user && privatePage) return location.replace('/login' + courseQuery(intended?.id) + inboxHash(path));
+        if (value.user && path !== '/forget-password' && path !== home(value.user)) {
+          const destination = home(value.user);
+          return location.replace(destination + (!value.user.courseId ? courseQuery(intended?.id) : '') + inboxHash(destination));
+        }
         accept(value); setError('');
         if (privatePage && path !== '/staff') timer = setTimeout(load, value.slot && value.now >= value.slot.start - 60000 ? 3000 : 15000);
       } catch (e) {

@@ -3,6 +3,7 @@ import { catalog, getCourse, saveCourse, saveFaculty } from './catalog.js';
 import { closeDemo, demoId, prepareDemo, reservedEmail } from './walkthrough.js';
 import { RequestError, cookie, digest, emailAddress, equal, newPassword, passwordHash, randomToken, text } from './accounts.js';
 import { endRoom, meetingToken, openRoom } from './daily.js';
+import { listInbox, markSubmission, submitForm } from './forms.js';
 
 const day = 86400000;
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -50,6 +51,10 @@ class ClassroomService {
     if (Number(request.headers.get('Content-Length')) > 8192) throw new RequestError(413, 'The form is too large.');
     const fields = post ? await readFields(request) : {};
     if (request.method === 'GET' && path === '/api/catalog') return json(await catalog(this.db));
+    if (post && path === '/api/forms') {
+      await this.limitAttempts(request, 'forms', 20);
+      return json(await submitForm(this.db, fields));
+    }
     if (post && path.startsWith('/api/manage/')) return this.manage(request, path, fields);
 
     const token = request.headers.get('Cookie')?.match(/(?:^|;\s*)meemtarbiya_session=([a-f0-9]{64})(?:;|$)/)?.[1];
@@ -70,6 +75,8 @@ class ClassroomService {
     if (!account) throw new RequestError(401, 'Please log in to open your class.');
     if (path.startsWith('/api/staff/')) {
       if (account.role !== 'staff') throw new RequestError(403, 'School staff access required.');
+      if (request.method === 'GET' && path === '/api/staff/inbox') return json(await listInbox(this.db, url.searchParams));
+      if (post && path === '/api/staff/inbox') return json(await markSubmission(this.db, fields));
       if (post && path === '/api/staff/course') return json(await saveCourse(this.db, fields));
       if (post && path === '/api/staff/faculty') return json(await saveFaculty(this.db, fields));
       if (post && path === '/api/staff/teacher') return this.provisionTeacher(fields);
@@ -91,13 +98,14 @@ class ClassroomService {
     throw new RequestError(404, 'Page not found.');
   }
 
-  async limitAttempts(request) {
+  async limitAttempts(request, group = 'auth', max = 50) {
     const now = Date.now();
+    const source = await digest(group + ':' + (request.headers.get('CF-Connecting-IP') || 'local'));
     const [, counter] = await this.db.batch([
       this.query('DELETE FROM auth_attempts WHERE expires<=?', now),
-      this.query(`INSERT INTO auth_attempts VALUES (?,1,?) ON CONFLICT(source) DO UPDATE SET count=count+1 RETURNING count`, request.headers.get('CF-Connecting-IP') || 'local', now + 60000)
+      this.query(`INSERT INTO auth_attempts VALUES (?,1,?) ON CONFLICT(source) DO UPDATE SET count=count+1 RETURNING count`, source, now + 60000)
     ]);
-    if (counter.results[0].count > 50) throw new RequestError(429, 'Too many attempts. Try again in a minute.');
+    if (counter.results[0].count > max) throw new RequestError(429, 'Too many attempts. Try again in a minute.');
   }
 
   async signIn(request, fields, signup, previousSession) {
