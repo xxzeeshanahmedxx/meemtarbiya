@@ -11,9 +11,20 @@ test('migrate existing accounts, edit the school catalog and run an isolated cla
     script:readFileSync('dist/meemtarbiya/index.js','utf8'),d1Databases:{DB:'school-test'},
     bindings:{MEEMTARBIYA_ADMIN_KEY:'test-owner',DAILY_API_KEY:'test-daily'},
     async outboundService(request) {
-      assert.equal(new URL(request.url).origin,'https://api.daily.co');
-      const path = new URL(request.url).pathname;
-      const body = request.method==='POST' ? await request.json() : null;
+      const url = new URL(request.url);
+      if (url.origin === 'https://api.frankfurter.dev') {
+        assert.equal(url.pathname, '/v2/rates');
+        assert.equal(url.searchParams.get('base'), 'PKR');
+        const date = new Date().toISOString().slice(0, 10);
+        return Response.json([
+          { date, base: 'PKR', quote: 'USD', rate: 0.0036087 },
+          { date, base: 'PKR', quote: 'GBP', rate: 0.002749 },
+          { date, base: 'PKR', quote: 'AED', rate: 0.013253 }
+        ]);
+      }
+      assert.equal(url.origin, 'https://api.daily.co');
+      const path = url.pathname;
+      const body = request.method === 'POST' ? await request.json() : null;
       if (path==='/v1/meeting-tokens') { tokens.push(body.properties);return Response.json({token:'ticket-'+tokens.length}); }
       if (path==='/v1/rooms') {
         assert.equal(body.privacy,'private');assert.equal(body.properties.enable_knocking,false);
@@ -47,6 +58,13 @@ test('migrate existing accounts, edit the school catalog and run an isolated cla
   assert.equal(courses.length,18);assert.equal(faculty.length,10);assert.equal(courses.filter(c=>c.open).length,5);
   assert.deepEqual(courses.filter(c=>c.title==='Seerah & Case Studies').map(c=>c.id),['223','212']);
   assert.ok(!JSON.stringify({courses,faculty}).includes('school-demo'));
+  const rates=(await request('exchange-rates')).data;
+  assert.equal(rates.base,'PKR');
+  assert.deepEqual(Object.keys(rates.rates).sort(),['AED','GBP','USD']);
+  assert.equal(rates.rates.USD.rate,0.0036087);
+  assert.match(rates.rates.USD.date,/^\d{4}-\d{2}-\d{2}$/);
+  assert.equal(rates.rates.GBP.date,rates.rates.USD.date);
+  assert.ok(!JSON.stringify(rates).includes('PKR 5,999'));
   await request('staff/status',null,'',401);
   const email='school@example.invalid';
   const provision=await request('manage/staff',{email,name:'School office'},'',200,true);
@@ -151,4 +169,17 @@ test('migrate existing accounts, edit the school catalog and run an isolated cla
   assert.equal((await request('me',null,demoStudent)).data.user,null);
   await request('staff/demo/close',{start:next.start},staff);
   await request('login',next.credentials[0],'',403);
+});
+
+test('currency estimates fail closed when the rate service is unavailable', async t => {
+  const mf = new Miniflare(convertV4MiniflareOptions({ modules:true,compatibilityDate:'2026-09-01',
+    script:readFileSync('dist/meemtarbiya/index.js','utf8'),d1Databases:{DB:'rates-test'},
+    bindings:{MEEMTARBIYA_ADMIN_KEY:'test-owner',DAILY_API_KEY:'test-daily'},
+    async outboundService() { return new Response('upstream down',{status:502}); }
+  }));
+  t.after(()=>mf.dispose());
+  const response=await mf.dispatchFetch('https://school.test/api/exchange-rates');
+  assert.equal(response.status,503);
+  assert.deepEqual(await response.json(),{error:'Currency estimates are temporarily unavailable.'});
+  assert.equal(response.headers.get('Cache-Control'),'no-store');
 });

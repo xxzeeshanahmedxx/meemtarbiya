@@ -11,6 +11,7 @@ import './improvements.css';
 import './footer-mobile.css';
 import './mobile-system.css';
 import { CatalogPending, CatalogProvider, useCatalog } from './catalog.jsx';
+import { CurrencyProvider, CurrencySelect, Money } from './currency.jsx';
 import { SchoolForm } from './forms.jsx';
 import { coachingServices } from '../shared/forms.js';
 import { Portal, CourseSelection, PublicClassGate } from './portal.jsx';
@@ -44,17 +45,13 @@ const coachHeroTitles={spiritual:'Spiritual Coaching','business-and-life':'Life 
 
 function go(path){ history.pushState({},'',path); window.dispatchEvent(new Event('routechange')); window.scrollTo({top:0,behavior:'smooth'}); }
 function Link({to, children, className=''}){ return <a href={to} className={className} onClick={e=>{if(!e.metaKey&&!e.ctrlKey){e.preventDefault();go(to)}}}>{children}</a> }
-const currencyRates={PKR:{rate:1,symbol:'Rs'},USD:{rate:278,symbol:'$'},GBP:{rate:355,symbol:'£'},AED:{rate:75.7,symbol:'AED'}};
-function useCurrency(){const [currency,setCurrency]=useState(()=>localStorage.getItem('meem-currency')||'PKR');useEffect(()=>{const f=e=>setCurrency(e.detail);addEventListener('currencychange',f);return()=>removeEventListener('currencychange',f)},[]);return currency}
-function setSiteCurrency(code){localStorage.setItem('meem-currency',code);window.dispatchEvent(new CustomEvent('currencychange',{detail:code}))}
-function Money({value}){const c=useCurrency(),n=Number(String(value).replaceAll(',','')),d=currencyRates[c];const converted=c==='PKR'?n:n/d.rate;return <>{d.symbol} {converted.toLocaleString(undefined,{maximumFractionDigits:c==='PKR'?0:2})}</>}
 
 function Header(){
- const [open,setOpen]=useState(false); const [path,setPath]=useState(location.pathname); const currency=useCurrency();
+ const [open,setOpen]=useState(false); const [path,setPath]=useState(location.pathname);
  useEffect(()=>{const f=()=>{setPath(location.pathname);setOpen(false)}; addEventListener('popstate',f);addEventListener('routechange',f);return()=>{removeEventListener('popstate',f);removeEventListener('routechange',f)}},[]);
  const nav=[['/','Home'],['/courses','Courses'],['/blog','Insights'],['/about-us','About'],['/faculty','Faculty'],['/become-instructor','Teach']];
- return <><div className="topbar"><div className="container top-inner"><span><Phone size={14}/> +92 319 730 1071</span><span className="top-right"><Mail size={14}/> tarbiyahonline@meemacademy.org <i></i> Lahore, Pakistan <i></i><label className="currency-select">Currency <select value={currency} onChange={e=>setSiteCurrency(e.target.value)}><option>PKR</option><option>USD</option><option>GBP</option><option>AED</option></select></label><i></i><Link to="/login">Class login</Link></span></div></div>
- <header><div className="container nav"><Link to="/" className="brand"><img src={logo} width="192" height="192" alt="Meem Tarbiya circular logo"/><span className="brand-name">MEEM TARBIYA</span></Link><nav id="primary-navigation" className={open?'open':''}>{nav.map(([p,n],i)=><React.Fragment key={p}>{(i===0||i===3)&&<span className="mobile-nav-label">{i===0?'Learn':'About'}</span>}<Link to={p} className={(path===p || p!=='/'&&path.startsWith(p))?'active':''}>{n}</Link></React.Fragment>)}<Link to="/login" className="mobile-class-login">Class login</Link><label className="mobile-currency">Currency<select value={currency} onChange={e=>setSiteCurrency(e.target.value)}><option>PKR</option><option>USD</option><option>GBP</option><option>AED</option></select></label><Link to="/contact-us" className="nav-cta">Contact us <ArrowRight size={16}/></Link></nav><button className="menu" type="button" aria-label={open?'Close navigation menu':'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header></>
+ return <><div className="topbar"><div className="container top-inner"><span><Phone size={14}/> +92 319 730 1071</span><span className="top-right"><Mail size={14}/> tarbiyahonline@meemacademy.org <i></i> Lahore, Pakistan <i></i><CurrencySelect className="currency-select"/><i></i><Link to="/login">Class login</Link></span></div></div>
+ <header><div className="container nav"><Link to="/" className="brand"><img src={logo} width="192" height="192" alt="Meem Tarbiya circular logo"/><span className="brand-name">MEEM TARBIYA</span></Link><nav id="primary-navigation" className={open?'open':''}>{nav.map(([p,n],i)=><React.Fragment key={p}>{(i===0||i===3)&&<span className="mobile-nav-label">{i===0?'Learn':'About'}</span>}<Link to={p} className={(path===p || p!=='/'&&path.startsWith(p))?'active':''}>{n}</Link></React.Fragment>)}<Link to="/login" className="mobile-class-login">Class login</Link><CurrencySelect className="mobile-currency"/><Link to="/contact-us" className="nav-cta">Contact us <ArrowRight size={16}/></Link></nav><button className="menu" type="button" aria-label={open?'Close navigation menu':'Open navigation menu'} aria-expanded={open} aria-controls="primary-navigation" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header></>
 }
 
 function MobileBar(){return <nav className="mobile-action-bar" aria-label="Quick actions"><Link to="/courses"><BookOpen/><span>Courses</span></Link><Link to="/contact-us"><Mail/><span>Contact</span></Link><Link to="/login" className="primary"><ArrowRight/><span>My Class</span></Link></nav>}
@@ -296,4 +293,4 @@ function App(){
  if(['/privacy-policy','/terms','/accessibility','/contact-us','/faq'].includes(path)) return publicPage;
  return <PublicClassGate key={path}>{publicPage}</PublicClassGate>;}
 
-createRoot(document.getElementById('root')).render(<CatalogProvider><App/></CatalogProvider>);
+createRoot(document.getElementById('root')).render(<CurrencyProvider><CatalogProvider><App/></CatalogProvider></CurrencyProvider>);

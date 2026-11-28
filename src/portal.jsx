@@ -10,6 +10,8 @@ const home = user => ({ student:'/learn', teacher:'/teach', staff:'/staff' })[us
 const label = c => c.age ? `${c.title} — ${c.age}` : c.title;
 const courseQuery = id => id ? `?course=${encodeURIComponent(id)}` : '';
 const classDate = new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
+const localZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+const localDate = new Intl.DateTimeFormat(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 export function PublicClassGate({ children }) {
   const [ready, setReady] = useState(false);
@@ -247,7 +249,7 @@ export function Portal({ path }) {
       <span className="eyebrow">{teacher ? 'My teaching class' : 'My class'}</span><h1>{label(course)}</h1>
       {meeting && data.live ? <Classroom meeting={meeting} teacher={teacher} onLeave={leave}/> : <>
         {!teacher && data.teacher && <p>Teacher: {data.teacher}</p>}
-        <p className="class-when"><Clock size={19}/>{data.slot ? `${classDate.format(data.slot.start)} · Pakistan time` : course.demo ? 'Walkthrough finished. Staff can prepare another when you’re ready.' : 'The academy will announce your class time here.'}</p>
+        <p className="class-when"><Clock size={19}/>{data.slot ? <>{classDate.format(data.slot.start)} · Pakistan time{localZone !== timeZone && <span className="class-local"> ({localDate.format(data.slot.start)} your time)</span>}</> : course.demo ? 'Walkthrough finished. Staff can prepare another when you’re ready.' : 'The academy will announce your class time here.'}</p>
         <button type="button" className="btn primary wide class-enter" onClick={enter} disabled={busy || !during || (!teacher && !data.live)}><Video size={20}/> {action}</button>
       </>}
     </>}

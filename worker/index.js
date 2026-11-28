@@ -4,6 +4,7 @@ import { closeDemo, demoId, prepareDemo, reservedEmail } from './walkthrough.js'
 import { RequestError, cookie, digest, emailAddress, equal, newPassword, passwordHash, randomToken, text } from './accounts.js';
 import { endRoom, meetingToken, openRoom } from './daily.js';
 import { listInbox, markSubmission, submitForm } from './forms.js';
+import { exchangeRates } from './rates.js';
 
 const day = 86400000;
 const json = (data, status = 200, headers = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -21,10 +22,11 @@ async function readFields(request) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
     try {
+      if (request.method === 'GET' && url.pathname === '/api/exchange-rates') return await exchangeRates(url, ctx);
       const academy = new ClassroomService(env);
       return await academy.handle(request, url);
     } catch (error) {
