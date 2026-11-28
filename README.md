@@ -4,7 +4,7 @@ Students sign up at `/sign-up`, choose one open course, and return to `/learn`. 
 
 ## Run locally
 
-Use Node 22.12+ and run `npm ci`, `npm run build`, then `npm run preview -- --port 4174`. Open <http://127.0.0.1:4174>. For development, `npm run dev` runs the UI and Worker together. Accounts and selections persist in `.wrangler/state/` locally and in the `ACADEMY` SQLite Durable Object on Cloudflare.
+Use Node 22.12+ and run `npm ci`, `npm run build`, `npx wrangler d1 migrations apply meemtarbiya --local`, then `npm run preview -- --port 4174`. Open <http://127.0.0.1:4174>. For development, `npm run dev` runs the UI and Worker together. Accounts, course selections, and class sessions use the `DB` binding to D1. Local data stays in `.wrangler/state/`.
 
 On Windows, the local Worker runtime also needs the Microsoft Visual C++ x64 runtime. If it is available through the Microsoft Store rather than on `PATH`, add it to the launch shell: `$env:Path = (Get-AppxPackage Microsoft.VCLibs.140.00.UWPDesktop | Where-Object Architecture -eq X64).InstallLocation + ';' + $env:Path`.
 
@@ -21,6 +21,6 @@ The command prints the teacher’s login and generated password. Running it agai
 
 ## Hosting the classroom
 
-Build with `npm run build`. The Cloudflare Vite plugin writes the frontend assets and Worker plus its Durable Object migration; deploy the generated Worker configuration with Wrangler. A static-file-only upload cannot run logins or rooms.
+The production D1 database is named `meemtarbiya`. Apply database migrations with `npx wrangler d1 migrations apply meemtarbiya --remote` before deploying code that uses them. Build with `npm run build` and deploy with `npx wrangler deploy`.
 
-Audio/video uses WebRTC. For classrooms on networks that block direct connections, configure `TURN_URL` (a `turn:`/`turns:` URL) and `TURN_SECRET` (the TURN server’s time-limited credential signing secret) on the Worker. The classroom supplies temporary relay credentials only to authenticated participants in a live session.
+Set `DAILY_API_KEY` as a Worker secret for hosted calls, or in `.dev.vars` for local calls. The Worker creates one private Daily room per scheduled session. Only the assigned teacher can open it; enrolled students receive short-lived, room-specific meeting tokens. Daily Prebuilt runs inside the class page. Ending class expires the room for everyone. Accounts and course selection work independently of Daily.

@@ -165,7 +165,7 @@ export function Portal({ path }) {
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [inRoom, setInRoom] = useState(false);
+  const [meeting, setMeeting] = useState(null);
   const [notice, setNotice] = useState('');
   const [tick, setTick] = useState(Date.now);
   const latest = useRef(0);
@@ -175,7 +175,7 @@ export function Portal({ path }) {
     latest.current = value.now;
     const received = Date.now();
     setTick(received); setData({ ...value, received });
-    if (!value.live) setInRoom(false);
+    setMeeting(current => value.live && current?.start === value.slot?.start ? current : null);
   }, []);
 
   useEffect(() => {
@@ -200,25 +200,29 @@ export function Portal({ path }) {
   }, [path, privatePage, intended, recovery, accept]);
 
   useEffect(() => {
-    if (!data?.slot || inRoom) return;
+    if (!data?.slot || meeting) return;
     const timer = setInterval(() => setTick(Date.now()), 1000);
     return () => clearInterval(timer);
-  }, [data?.slot?.start, inRoom]);
+  }, [data?.slot?.start, meeting]);
 
   async function enter() {
     setBusy(true); setNotice('');
     try {
-      const value = data.user.role === 'teacher' ? await api('class/start', { start: data.slot.start }) : await api('me');
+      const action = data.user.role === 'teacher' ? 'class/start' : 'class/join';
+      const { meeting: credentials, ...value } = await api(action, { start: data.slot.start });
+      if (value.now < latest.current) { setNotice('Your class status changed. Please try again.'); return; }
       accept(value);
-      if (value.live) setInRoom(true); else setNotice('Class is not open yet.');
+      if (value.live && credentials) setMeeting({ ...credentials, start: value.slot.start });
+      else setNotice('Class is not open yet.');
     } catch (e) { setNotice(e.message); }
     finally { setBusy(false); }
   }
 
   async function leave(end = false, message = '') {
     try {
-      if (end) await api('class/end', { start: data.slot.start });
-      setInRoom(false); setNotice(message); accept(await api('me'));
+      if (end) accept(await api('class/end', { start: meeting.start }));
+      setMeeting(null); setNotice(message);
+      if (!end) accept(await api('me'));
     } catch (e) { setNotice(e.message); }
   }
 
@@ -235,12 +239,12 @@ export function Portal({ path }) {
   const now = data.now + (tick - data.received);
   const during = data.slot && now >= data.slot.start && now < data.slot.end;
   const action = classButton(data.slot, now, teacher, data.live);
-  return <main className="class-page"><section className={'class-panel' + (inRoom ? ' room-panel' : '')}>
+  return <main className="class-page"><section className={'class-panel' + (meeting ? ' room-panel' : '')}>
     <Brand><button type="button" className="class-link" onClick={logout}>Log out</button></Brand>
     {notice && <p role="status" className="class-note">{notice}</p>}{error && <p role="alert">{error}</p>}
     {!course ? <ChooseCourse intended={intended} teachers={data.teachers} onSelect={accept}/> : <>
       <span className="eyebrow">{teacher ? 'My teaching class' : 'My class'}</span><h1>{label(course)}</h1>
-      {inRoom && data.live ? <Classroom teacher={teacher} onLeave={leave}/> : <>
+      {meeting && data.live ? <Classroom meeting={meeting} teacher={teacher} onLeave={leave}/> : <>
         {!teacher && data.teacher && <p>Teacher: {data.teacher}</p>}
         <p className="class-when"><Clock size={19}/>{data.slot ? `${classDate.format(data.slot.start)} · Pakistan time` : 'The academy will announce your class time here.'}</p>
         <button type="button" className="btn primary wide class-enter" onClick={enter} disabled={busy || !during || (!teacher && !data.live)}><Video size={20}/> {action}</button>

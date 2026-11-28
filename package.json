@@ -10,6 +10,7 @@
     "academy": "node scripts/academy.mjs"
   },
   "dependencies": {
+    "@daily-co/daily-js": "^0.95.0",
     "@vitejs/plugin-react": "latest",
     "lucide-react": "^0.468.0",
     "react": "latest",
