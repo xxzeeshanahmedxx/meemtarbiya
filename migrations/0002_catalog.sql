@@ -1,4 +1,30 @@
-[
+-- Initial school catalog. After this migration all edits are made in D1.
+CREATE TABLE faculty (
+  id TEXT PRIMARY KEY, name TEXT NOT NULL, image TEXT NOT NULL,
+  subject TEXT NOT NULL, experience INTEGER NOT NULL, languages TEXT NOT NULL,
+  about TEXT NOT NULL, is_demo INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE courses (
+  id TEXT PRIMARY KEY, position INTEGER NOT NULL,
+  faculty_id TEXT REFERENCES faculty(id), details TEXT NOT NULL CHECK(json_valid(details)),
+  is_demo INTEGER NOT NULL DEFAULT 0, version INTEGER NOT NULL DEFAULT 1
+);
+CREATE INDEX faculty_courses ON courses(faculty_id);
+
+INSERT INTO faculty(id,name,image,subject,experience,languages,about) VALUES
+('110','Muhammad Waqas Jamil','male','Arabic Teacher',9,'Arabic, English','An experienced Arabic educator focused on clear foundations, confident communication and meaningful engagement with the language.'),
+('111','Qari Muhammad Asif Zubair','male','Arabic Teacher',18,'Arabic, English','A senior language educator bringing extensive teaching experience and a patient, structured approach to student development.'),
+('128','Abdullah Farooq','male','English Teacher',7,'Arabic, English','An English instructor supporting learners in language foundations, communication and academic confidence.'),
+('129','Safaa Ali Feroze','female','Seerah Studies Teacher',20,'Arabic, English','An experienced educator and academic leader with a master’s degree in Education from the University of East London and an MPhil in Educational Leadership. She creates engaging learning experiences that nurture academic growth and character development.'),
+('131','Ahsan Gillani','male','Life Skills & Character Development',20,'Arabic, English','A character-development mentor helping learners connect values with emotional intelligence, decision-making and daily life.'),
+('134','Warda Umer','female','Life Skills & Character Development',4,'Arabic, English','A thoughtful educator focused on practical life skills, reflective learning and strong character.'),
+('135','Ammara Rauf','female','Life Skills & Character Development',11,'Arabic, English','An experienced instructor supporting students in self-awareness, communication and values-led personal growth.'),
+('142','Mashood Rehman','male','Computer Science Teacher',10,'Arabic, English','A computer science educator connecting technical concepts with practical problem-solving and project-based learning.'),
+('143','Usama Ali','male','Biology Teacher',10,'Arabic, English','A biology educator committed to concept clarity, curiosity and outcome-based science learning.'),
+('149','Nimra Asghar','female','Computer Science',4,'English','A computer science instructor helping learners develop useful digital and technical capabilities.');
+
+INSERT INTO courses(id,position,details)
+SELECT value->>'$.id', key, json_remove(value,'$.id') FROM json_each('[
   {
     "id": "223",
     "title": "Seerah & Case Studies",
@@ -671,4 +697,17 @@
       "Real-life scenarios and case studies"
     ]
   }
-]
+]');
+
+-- Illustrative assignments for the school preview, not evidence of an active class.
+UPDATE courses SET details=json_set(details,'$.pathway','School Subjects') WHERE id IN ('219','218','217','216','215','214','213');
+UPDATE courses SET details=json_set(details,'$.pathway','Professional Skills') WHERE id IN ('292','291');
+UPDATE courses SET faculty_id=CASE id
+  WHEN '223' THEN '129' WHEN '221' THEN '111' WHEN '208' THEN '110'
+  WHEN '292' THEN '142' WHEN '291' THEN '149' WHEN '213' THEN '128'
+  WHEN '217' THEN '143' WHEN '224' THEN '134' WHEN '212' THEN '129' END;
+
+INSERT INTO faculty(id,name,image,subject,experience,languages,about,is_demo)
+VALUES ('school-demo','Demo Teacher','male','School walkthrough',0,'English','A practice identity for the private school walkthrough.',1);
+INSERT INTO courses(id,position,faculty_id,details,is_demo) VALUES ('school-demo',99,'school-demo',
+  '{"title":"School walkthrough","age":"Practice class","price":"0","open":true,"schedule":[],"description":"A private rehearsal for the school presentation."}',1);

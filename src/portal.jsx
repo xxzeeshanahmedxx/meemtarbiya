@@ -1,43 +1,33 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, Clock, Video } from 'lucide-react';
 import logo from './assets/meem-logo.webp';
-import { courseById, timeZone, weeklyTimes } from '../shared/timetable.js';
+import { timeZone, weeklyTimes } from '../shared/timetable.js';
+import { api, CatalogPending, useCatalog } from './catalog.jsx';
+import { Staff } from './staff.jsx';
 import { Classroom } from './classroom.jsx';
 
-async function api(action, fields) {
-  const response = await fetch(`/api/${action}`, fields === undefined ? { cache: 'no-store' } : {
-    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields)
-  });
-  if (!response.headers.get('Content-Type')?.includes('application/json')) throw new Error('The class service is unavailable. Please try again.');
-  const data = await response.json();
-  if (!response.ok) throw new Error(data.error || 'Please try again.');
-  return data;
-}
-
-const openCourses = [...courseById.values()].filter(c => c.open);
-const home = user => user.role === 'teacher' ? '/teach' : '/learn';
+const home = user => ({ student:'/learn', teacher:'/teach', staff:'/staff' })[user.role];
 const label = c => c.age ? `${c.title} — ${c.age}` : c.title;
-const courseQuery = id => courseById.has(id) ? `?course=${encodeURIComponent(id)}` : '';
+const courseQuery = id => id ? `?course=${encodeURIComponent(id)}` : '';
 const classDate = new Intl.DateTimeFormat('en-GB', { timeZone, weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true });
-const TeacherDirectory = createContext({});
 
 export function PublicClassGate({ children }) {
-  const [teachers, setTeachers] = useState(null);
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     let active = true;
     function checkAccount() {
-      api('me').then(({ user, teachers }) => {
+      api('me').then(({ user }) => {
         if (!active) return;
         if (user?.courseId) location.replace(home(user));
-        else setTeachers(teachers || {});
-      }).catch(() => { if (active) setTeachers({}); });
+        else setReady(true);
+      }).catch(() => { if (active) setReady(true); });
     }
     function restored(event) { if (event.persisted) checkAccount(); }
     checkAccount();
     window.addEventListener('pageshow', restored);
     return () => { active = false; window.removeEventListener('pageshow', restored); };
   }, []);
-  return teachers ? <TeacherDirectory.Provider value={teachers}>{children}</TeacherDirectory.Provider> : <main className="class-loading" aria-busy="true">Opening Meem Tarbiya…</main>;
+  return ready ? children : <main className="class-loading" aria-busy="true">Opening Meem Tarbiya…</main>;
 }
 
 function Timetable({ course }) {
@@ -48,7 +38,6 @@ function Timetable({ course }) {
 }
 
 export function CourseSelection({ course, children }) {
-  const teachers = useContext(TeacherDirectory);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   async function select() {
@@ -63,7 +52,7 @@ export function CourseSelection({ course, children }) {
   return <aside className="enroll-card" id="enrollment">
     <h3>{label(course)}</h3>
     <div className="enroll-top"><small>Monthly course fee</small><h2>{children}</h2></div>
-    {teachers[course.id] && <p>Teacher: {teachers[course.id]}</p>}
+    <p>{course.teacher ? <>Instructor: <a className="class-link" href={'/faculty/'+course.facultyId}>{course.teacher}</a></> : 'Instructor to be announced.'}</p>
     <Timetable course={course}/>
     <p>Select the one course you’ll attend. There’s no cart, saved list, or online payment.</p>
     <button type="button" className="btn primary wide" disabled={!course.open || busy} onClick={select}>
@@ -122,11 +111,12 @@ function AuthForm({ mode, intended, recovery }) {
   </section></main>;
 }
 
-function ChooseCourse({ intended, teachers, onSelect }) {
+function ChooseCourse({ intended, options, onSelect }) {
   const [id, setId] = useState(intended?.open ? intended.id : '');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const course = courseById.get(id);
+  const openCourses = options.filter(c => c.open);
+  const course = openCourses.find(c => c.id === id);
   async function submit(event) {
     event.preventDefault(); setBusy(true); setError('');
     try { onSelect(await api('select', { courseId: id })); }
@@ -137,7 +127,7 @@ function ChooseCourse({ intended, teachers, onSelect }) {
       <label>Course<select value={id} onChange={e => setId(e.target.value)} required>
         <option value="">Choose an open course</option>{openCourses.map(c => <option key={c.id} value={c.id}>{label(c)}</option>)}
       </select></label>
-      {course && <>{teachers?.[id] && <p>Teacher: {teachers[id]}</p>}<Timetable course={course}/></>}
+      {course && <>{course.teacher && <p>Teacher: {course.teacher}</p>}{course.demo ? <p>Practice class · available during the staff walkthrough.</p> : <Timetable course={course}/>}</>}
       {error && <p role="alert">{error}</p>}
       <button className="btn primary wide" disabled={!course || busy}>Select this course <ArrowRight size={17}/></button>
     </form></>;
@@ -160,7 +150,8 @@ function classButton(slot, now, teacher, live) {
 }
 
 export function Portal({ path }) {
-  const intended = courseById.get(new URLSearchParams(location.search).get('course'));
+  const { courses, ready } = useCatalog();
+  const intended = courses.find(c => c.id === new URLSearchParams(location.search).get('course'));
   const [recovery] = useState(() => location.hash.slice(1));
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
@@ -169,7 +160,7 @@ export function Portal({ path }) {
   const [notice, setNotice] = useState('');
   const [tick, setTick] = useState(Date.now);
   const latest = useRef(0);
-  const privatePage = path === '/teach' || path === '/learn';
+  const privatePage = ['/teach','/learn','/staff'].includes(path);
   const accept = useCallback(value => {
     if (value.now < latest.current) return;
     latest.current = value.now;
@@ -190,7 +181,7 @@ export function Portal({ path }) {
         if (!value.user && privatePage) return location.replace('/login' + courseQuery(intended?.id));
         if (value.user && path !== '/forget-password' && path !== home(value.user)) return location.replace(home(value.user) + (!value.user.courseId ? courseQuery(intended?.id) : ''));
         accept(value); setError('');
-        if (privatePage) timer = setTimeout(load, value.slot && value.now >= value.slot.start - 60000 ? 3000 : 15000);
+        if (privatePage && path !== '/staff') timer = setTimeout(load, value.slot && value.now >= value.slot.start - 60000 ? 3000 : 15000);
       } catch (e) {
         if (active) { setError(e.message); timer = setTimeout(load, 5000); }
       }
@@ -234,7 +225,9 @@ export function Portal({ path }) {
   if (!data) return <main className="class-loading" role="status">{error || 'Opening your class…'}</main>;
   if (!privatePage) return <AuthForm mode={path} intended={intended} recovery={recovery}/>;
   if (!data.user) return <main className="class-loading">Opening login…</main>;
-  const course = courseById.get(data.user.courseId);
+  if (path === '/staff') return data.user.role === 'staff' ? <Staff user={data.user} onLogout={logout}/> : null;
+  if (!data.course && !data.options && !ready) return <CatalogPending/>;
+  const course = data.course;
   const teacher = data.user.role === 'teacher';
   const now = data.now + (tick - data.received);
   const during = data.slot && now >= data.slot.start && now < data.slot.end;
@@ -242,11 +235,12 @@ export function Portal({ path }) {
   return <main className="class-page"><section className={'class-panel' + (meeting ? ' room-panel' : '')}>
     <Brand><button type="button" className="class-link" onClick={logout}>Log out</button></Brand>
     {notice && <p role="status" className="class-note">{notice}</p>}{error && <p role="alert">{error}</p>}
-    {!course ? <ChooseCourse intended={intended} teachers={data.teachers} onSelect={accept}/> : <>
+    {data.user.demo && <p className="class-note">School walkthrough · {data.user.name}. This is a private practice class.</p>}
+    {!course && teacher ? <><h1>Teaching assignment pending</h1><p>School staff will assign your course here.</p></> : !course ? <ChooseCourse intended={intended} options={data.options || courses} onSelect={accept}/> : <>
       <span className="eyebrow">{teacher ? 'My teaching class' : 'My class'}</span><h1>{label(course)}</h1>
       {meeting && data.live ? <Classroom meeting={meeting} teacher={teacher} onLeave={leave}/> : <>
         {!teacher && data.teacher && <p>Teacher: {data.teacher}</p>}
-        <p className="class-when"><Clock size={19}/>{data.slot ? `${classDate.format(data.slot.start)} · Pakistan time` : 'The academy will announce your class time here.'}</p>
+        <p className="class-when"><Clock size={19}/>{data.slot ? `${classDate.format(data.slot.start)} · Pakistan time` : course.demo ? 'Walkthrough finished. Staff can prepare another when you’re ready.' : 'The academy will announce your class time here.'}</p>
         <button type="button" className="btn primary wide class-enter" onClick={enter} disabled={busy || !during || (!teacher && !data.live)}><Video size={20}/> {action}</button>
       </>}
     </>}

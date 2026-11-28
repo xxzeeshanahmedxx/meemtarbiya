@@ -1,6 +1,3 @@
-import courses from './courses.json' with { type: 'json' };
-
-export const courseById = new Map(courses.map(course => [course.id, course]));
 export const timeZone = 'Asia/Karachi';
 const dayMs = 86_400_000;
 const pakistanOffset = 5 * 3_600_000; // All academy timetables use PKT (UTC+05:00).
