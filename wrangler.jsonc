@@ -1,7 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "meemtarbiya",
-  "main": "./worker/cutover.js",
+  "main": "./worker/index.js",
   "compatibility_date": "2026-09-01",
   "assets": {
     "binding": "ASSETS",
@@ -11,10 +11,8 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "meemtarbiya", "database_id": "a8053071-e215-4e75-811a-3fd831b960ba" }
   ],
-  "durable_objects": {
-    "bindings": [{ "name": "ACADEMY", "class_name": "Academy" }]
-  },
   "migrations": [
-    { "tag": "v1-classroom", "new_sqlite_classes": ["Academy"] }
+    { "tag": "v1-classroom", "new_sqlite_classes": ["Academy"] },
+    { "tag": "v2-d1", "deleted_classes": ["Academy"] }
   ]
 }
