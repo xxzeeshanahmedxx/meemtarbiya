@@ -1,0 +1,31 @@
+/* Layer 1 — tokens: fonts, colour variables, reset and base typography */
+@font-face{font-family:'Poppins';src:url('./assets/fonts/poppins-regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'Poppins';src:url('./assets/fonts/poppins-semibold.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:'Poppins';src:url('./assets/fonts/poppins-bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:'Poppins';src:url('./assets/fonts/poppins-extrabold.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('./assets/fonts/cormorant-garamond-semibold.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:'Cormorant Garamond';src:url('./assets/fonts/cormorant-garamond-semibold-italic.woff2') format('woff2');font-style:italic;font-weight:600;font-display:swap}
+:root{--ink:#0a3440;--green:#0e4858;--green2:#16678a;--blue:#16678a;--mint:#e8f2f5;--sage:#f8f6f2;--gold:#f9b958;--gold-ink:#8a5700;--cream:#f8f6f2;--text:#4d6269;--line:#dce5e8;--white:#fff;--shadow:0 18px 50px rgba(14,72,88,.12);--teal:#0E4858;--warm:#F8F6F2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:'Poppins',Arial,sans-serif;font-weight:400;background:#fff}
+p{font-family:'Poppins',Arial,sans-serif;font-weight:400}
+h1,h2,h3,h4,p{margin-top:0}
+h1,h2,h3,h4,h5,h6{font-family:'Poppins',Arial,sans-serif!important;text-transform:none!important}
+h1{font-weight:800;line-height:1.06;letter-spacing:-.035em!important}
+h2{font-weight:800;line-height:1.1;letter-spacing:-.025em!important}
+h3{font-weight:700;line-height:1.15}
+h4,h5,h6{font-weight:600;line-height:1.2}
+nav,button,input,select,textarea,label,small,.eyebrow,.category,.status-text,.btn,.text-link{font-family:'Poppins',Arial,sans-serif}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{height:78px;background:rgba(14,72,88,.98);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px)}
+nav{display:flex;align-items:center;gap:21px}
+nav>a{font-size:13px;font-weight:600;color:rgba(255,255,255,.84);position:relative;padding:29px 0}
+nav>a:hover,nav>a.active{color:#fff}
+nav>a.active:after{content:'';height:2px;background:var(--gold);position:absolute;bottom:19px;left:0;right:0}
+footer{background:var(--green);color:#fff;padding:72px 0 0;padding-top:56px}
+header .brand-name{color:#fff}
+small,.course-meta,.card-action,.result-count{font-family:'Poppins',Arial,sans-serif;font-weight:600}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #d0a75f;outline-offset:3px}

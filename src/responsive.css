@@ -1,0 +1,386 @@
+/* Layer 4 — responsive: every breakpoint, widest first */
+
+/* @media (min-width: 2144px) */
+@media (min-width: 2144px){
+.home-banner img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+}
+
+/* @media (max-width: 1000px) */
+@media (max-width: 1000px){
+.contact-grid{grid-template-columns:1fr}
+.contact-form .form-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* @media (min-width: 901px) */
+@media (min-width: 901px){
+.container{width:min(1180px,calc(100% - 80px))}
+.carousel-track{padding-left:8px;padding-right:8px}
+.nav .mobile-class-login{display:none}
+}
+
+/* @media (max-width: 900px) */
+@media (max-width: 900px){
+.topbar{display:none}
+header{height:68px}
+.nav nav{display:none;position:absolute;left:0;right:0;top:68px;flex-direction:column;gap:0;padding:15px 20px 25px;box-shadow:0 15px 30px rgba(0,0,0,.1);background:var(--green)!important}
+.nav nav.open{display:flex;max-height:calc(100dvh - 58px);overflow-y:auto;overscroll-behavior:contain}
+.nav nav>a{padding:13px;width:100%;color:rgba(255,255,255,.88)}
+.nav nav>a.active:after{display:none}
+.nav-cta{margin-top:5px;justify-content:center}
+.menu{display:block;color:var(--green)!important}
+.stats-grid{height:auto;padding:30px 0;grid-template-columns:repeat(2,1fr);gap:25px}
+.stats-grid div{border:0}
+.course-grid{grid-template-columns:repeat(2,1fr)}
+.mission-grid,.split,.content-grid,.application-grid{grid-template-columns:1fr}
+.mission-img>img{height:450px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.values-grid,.faculty-grid{grid-template-columns:repeat(2,1fr)}
+.content-grid{gap:40px}
+.enroll-card{position:static}
+.application-grid{gap:40px}
+.sponsor-grid{grid-template-columns:1fr;gap:40px}
+.sponsor-art{height:340px}
+.blog-grid{grid-template-columns:repeat(2,1fr)}
+.contact-grid,.legal-layout{grid-template-columns:1fr}
+.legal-layout aside{position:static}
+.newsletter>.container{flex-direction:column;align-items:flex-start}
+.course-facts>.container{grid-template-columns:repeat(2,1fr);padding:20px 0;gap:20px}
+.contact-grid{gap:40px}
+.sitemap-grid{grid-template-columns:repeat(2,1fr)}
+.catalog-tools,.insight-heading{flex-direction:column;align-items:stretch}
+.catalog-tools .search{max-width:none}
+.select-tools{overflow:auto}
+.select-tools select{min-height:40px}
+.coaching-grid{grid-template-columns:1fr 1fr}
+.profile-grid,.service-grid,.sponsor-form-grid{grid-template-columns:1fr}
+.profile-photo{width:min(380px,100%)}
+.admissions-steps{grid-template-columns:1fr 1fr}
+.welcome-grid{grid-template-columns:1fr;gap:35px}
+.people-row>a>div{height:170px}
+.section{padding:60px 0}
+.mission-grid,.split,.content-grid,.application-grid,.contact-grid,.service-grid,.sponsor-form-grid{gap:38px}
+.carousel-slide{flex-basis:calc((100% - 18px)/2)}
+.course-carousels .carousel-slide{flex-basis:42%}
+.nav nav>a:hover,.nav nav>a.active{color:#fff}
+.mobile-nav-label{color:var(--gold-ink)!important}
+html,
+  body,
+  #root{width:100%;max-width:100%;overflow-x:clip}
+.container{width:min(calc(100% - 40px), 1160px)}
+img,
+  video,
+  iframe{max-width:100%}
+h1,
+  h2,
+  h3,
+  h4,
+  p,
+  a,
+  b,
+  span{overflow-wrap:anywhere}
+.content-grid,.profile-grid,.service-grid,.sponsor-form-grid,.contact-grid,.application-grid,.split{min-width:0}
+.content-grid > *,.profile-grid > *,.service-grid > *,.sponsor-form-grid > *,.contact-grid > *,.application-grid > *,.split > *{min-width:0}
+.apply-form,.enroll-card,.legal-layout article,.legal-layout aside{width:100%;max-width:100%}
+.carousel-track,
+  .filters,
+  .select-tools{-webkit-overflow-scrolling:touch;overscroll-behavior-inline:contain}
+.nav nav,.nav nav.open{background:#fff!important;border-top:1px solid var(--line)}
+.nav nav>a:not(.nav-cta){color:var(--ink)!important;background:#f7f9f7}
+.nav nav>a:not(.nav-cta):hover,.nav nav>a:not(.nav-cta).active{color:var(--green)!important;background:#eef4f4}
+.nav .nav-cta,.nav .nav-cta:hover,.nav .nav-cta.active{color:#fff!important;background:var(--green)!important}
+.mobile-currency{color:var(--ink)!important}
+.mobile-action-bar>a:not(.primary){color:#526764!important}
+.content-grid > #enrollment{grid-row:1}
+}
+
+/* @media (min-width: 601px) and (max-width: 900px) */
+@media (min-width: 601px) and (max-width: 900px){
+.nav .mobile-currency{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:8px 13px;background:var(--sage);border-radius:7px;font-size:13px;font-weight:600}
+.mobile-currency select{min-height:44px;padding:5px 8px;background:white;border:1px solid var(--line);border-radius:5px}
+.container{width:calc(100% - 56px)}
+}
+
+/* @media (max-width: 800px) */
+@media (max-width: 800px){
+.about-principles{grid-template-columns:1fr}
+.about-principles>div{padding:24px}
+}
+
+/* @media (max-width: 700px) */
+@media (max-width: 700px){
+.coach-heading{gap:12px}
+.coach-heading>span{flex-basis:46px;width:46px;height:46px}
+.coach-heading h2{font-size:18px}
+.teach-home{padding:42px 0}
+.teach-home-intro{display:block;margin-bottom:24px}
+.teach-home h2{font-size:30px}
+.teach-home-intro p{font-size:12px;line-height:1.65}
+.teach-home-intro>.btn{width:100%;margin-top:20px}
+.teach-home-benefits{grid-template-columns:1fr;gap:10px}
+.teach-home-benefits>div{padding:20px}
+.teach-home-benefits h3{margin-top:14px}
+}
+
+/* @media (max-width: 600px) */
+@media (max-width: 600px){
+.container{width:min(calc(100% - 28px), 1160px)}
+.section{padding:40px 0;padding-block:38px}
+.btn{width:100%}
+.stats-grid strong{font-size:22px}
+.section-head h2{line-height:1.08;margin-bottom:7px;font-size:clamp(25px, 7.5vw, 29px)}
+.course-grid{gap:15px;grid-template-columns:1fr}
+.course-img{height:190px}
+.mission-grid,.split{gap:28px}
+.mission-img>img,.rounded-img{border-radius:130px 14px 14px 14px;height:270px}
+.quote{right:-5px;padding:16px;font-size:13px;width:190px;bottom:10px}
+.filterbar{flex-direction:column;margin-bottom:19px}
+.filters{overflow:auto;display:flex;max-width:100%;padding-bottom:5px}
+.filters button{white-space:nowrap;flex:0 0 auto;min-height:40px}
+.search{width:100%}
+.page-hero{text-align:center;padding:27px 0 25px;padding-block:25px 23px}
+.page-hero h1{font-size:31px;line-height:1.08}
+.content-grid{gap:25px}
+.values-grid,.faculty-grid{grid-template-columns:1fr}
+.faculty-grid{gap:12px;grid-template-columns:repeat(2, minmax(0, 1fr))}
+.faculty-photo{height:170px}
+.faculty-card>div:last-child{padding:14px}
+.faculty-card h3{font-size:13px}
+.cta{display:block;padding:27px 20px}
+.cta h2{font-size:27px;margin-bottom:6px}
+.cta .btn{margin-top:24px}
+.footer-grid{gap:23px;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr);column-gap:18px;row-gap:24px;padding-bottom:25px}
+.copyright{flex-direction:column;align-items:flex-start;justify-content:center;min-height:auto;padding:14px 0;gap:5px;font-size:9px;line-height:1.5}
+.benefit-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.apply-form{padding:21px 17px}
+.split.reverse>div:first-child{order:0}
+.sponsor-grid h2{font-size:32px}
+.sponsor-art{height:190px}
+.sponsor-numbers{gap:25px}
+.schedule-list,.requirements,.blog-grid,.contact-cards,.sitemap-grid{grid-template-columns:1fr}
+.detail-sponsor{grid-template-columns:1fr;padding:24px 20px 0}
+.course-facts>.container{gap:12px;padding:15px 0;grid-template-columns:repeat(2, minmax(0, 1fr))}
+.course-facts .container>div{padding-left:10px;min-width:0}
+.blog-image{height:230px}
+.newsletter form{display:grid;grid-template-columns:1fr;width:100%;gap:8px}
+.article-body article{background:transparent;padding:23px 0;max-width:100%}
+.article-cover{height:220px}
+.article-quote{font-size:17px}
+.contact-grid{gap:35px}
+.legal-layout article>section{grid-template-columns:28px minmax(0, 1fr);gap:10px}
+.faq-contact{display:block}
+.faq-contact .btn{margin-top:20px}
+.not-found>div{flex-direction:column;width:100%}
+.not-found>span{font-size:75px}
+.select-tools{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr))}
+.catalog-tools{padding:12px;margin-bottom:10px;display:none!important}
+.coaching-grid,.topic-list,.admissions-steps{grid-template-columns:1fr}
+.profile-grid h1{font-size:36px}
+.profile-grid{gap:25px}
+.profile-photo{height:330px;width:min(100%, 360px);margin-inline:auto}
+.service-grid,.sponsor-form-grid{gap:40px}
+.source-highlight{flex-direction:column;gap:5px}
+.home-coaching{grid-template-columns:1fr}
+.admissions-cta{padding:28px 18px;margin-top:18px;border-radius:11px}
+header{height:58px}
+.nav{height:58px}
+.brand{gap:7px}
+.brand img{width:32px;height:32px}
+.brand b{font-size:15px;letter-spacing:.1em}
+.brand small{font-size:6px;letter-spacing:.28em;margin-top:3px}
+.menu{width:38px;height:38px;display:grid;place-items:center;border-radius:8px;background:#eff4f1}
+.menu svg{width:21px}
+.nav nav,.nav nav.open{top:58px;padding:10px 12px 14px;grid-template-columns:1fr 1fr;gap:3px;align-items:stretch}
+.nav nav.open{display:grid}
+.nav nav>a{padding:10px 11px;width:auto;border-radius:7px;background:#f7f9f7;font-size:12px}
+.nav .nav-cta{grid-column:1/3;margin-top:4px;min-height:40px;background:var(--green)}
+.stats-grid{padding:21px 0;gap:16px;grid-template-columns:repeat(2, minmax(0, 1fr))}
+.stats-grid small{font-size:9px}
+.welcome-strip{padding:44px 0}
+.welcome-grid{gap:25px}
+.welcome-copy h2{font-size:28px;line-height:1.1}
+.welcome-copy>p{font-size:12px;line-height:1.55}
+.welcome-links{margin-top:16px}
+.people-row{gap:7px;overflow-x:auto;padding-bottom:6px;grid-template-columns:repeat(4,95px)}
+.people-row>a{padding:6px 6px 10px}
+.people-row>a>div{height:90px}
+.people-row b{font-size:10px}
+.people-row small{font-size:8px}
+.section-head{margin-bottom:22px}
+.section-head p{font-size:12px;line-height:1.5}
+.eyebrow{font-size:10px;margin-bottom:12px}
+.course-body{padding:17px}
+.course-body h3{font-size:18px}
+.course-body>p{font-size:12px;min-height:55px}
+.course-foot{padding-top:13px;margin-left:-17px;margin-right:-17px;margin-bottom:-17px;padding-left:17px;padding-right:17px;gap:10px}
+.pillars{margin:17px 0}
+.pillars>div{margin:15px 0}
+.pillars h4{font-size:13px}
+.pillars p{font-size:11px}
+.sponsor-section{padding:50px 0}
+.sponsor-grid{gap:20px}
+.coaching-grid{gap:12px}
+.coach-card{padding:22px;min-height:235px}
+.coach-card small{margin-top:20px}
+.page-hero p{font-size:13px;line-height:1.55}
+footer{margin-bottom:-68px;padding-top:34px;padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+.footer-grid h4{margin-bottom:12px;margin:0 0 10px;font-size:12px}
+.footer-grid>div:not(:first-child)>a{margin:7px 0;font-size:10.5px;line-height:1.4}
+.page-hero .container>h1{width:100%;margin:0 auto 9px;text-align:center;height:auto;min-height:0;line-height:1.06;margin-bottom:7px;font-size:clamp(27px, 8vw, 31px)}
+.page-hero .container>p{text-align:center;height:auto;min-height:0;font-size:11px;line-height:1.42;width:100%;max-width:34rem}
+.page-hero .eyebrow{font-size:9px;margin:0 auto 9px;text-align:center;margin-bottom:6px}
+.page-hero .pattern:before{width:180px;height:180px;right:-80px;top:-100px}
+.faculty-profile-body .profile-grid h2{font-size:27px}
+.article-body{padding-top:28px;padding-bottom:48px}
+.section-head .eyebrow{margin-bottom:7px}
+.course-grid,.faculty-grid,.blog-grid,.coaching-grid{gap:12px}
+.mission-grid,.split,.content-grid,.application-grid,.contact-grid,.service-grid,.sponsor-form-grid{gap:25px}
+.newsletter{padding:38px 0}
+.admissions-steps>div{padding:21px}
+.not-found{min-height:58vh;padding:30px 16px}
+.course-carousels{gap:32px}
+.carousel-heading{margin-bottom:10px}
+.carousel-heading h3{font-size:19px}
+.carousel-heading p{font-size:9px}
+.carousel-toolbar{align-items:flex-end;margin-bottom:13px}
+.carousel-tabs{overflow-x:auto;padding:4px;max-width:calc(100% - 85px)}
+.carousel-tabs button{white-space:nowrap;padding:8px 11px;font-size:10px}
+.carousel-arrows button{width:34px;height:34px}
+.carousel-track{gap:10px;padding-bottom:8px;scroll-padding-inline:2px}
+.carousel-slide{flex-basis:86%}
+.carousel-footer{padding-top:12px}
+.carousel-footer .text-link{font-size:11px}
+.course-carousels .carousel-group{padding:18px 17px}
+.course-carousels .carousel-slide{flex-basis:86%}
+.contact-form .form-row{grid-template-columns:1fr}
+.brand .brand-name{font-size:12px}
+.blog-image .blog-logo{width:40px;height:40px;top:10px;left:10px}
+.article-cover-wrap .blog-logo{width:46px;height:46px;top:12px;left:12px}
+.mission-support{font-size:12px;line-height:1.65}
+.mission-actions{flex-direction:column}
+.mission-actions .btn{width:100%}
+.mission-callout{font-size:17px;padding:14px 16px}
+.home-banner img{aspect-ratio:1312 / 1500;display:block;width:100%;height:auto}
+.carousel-group{padding:17px 12px;border-radius:14px}
+.carousel-slide .course-card{height:475px}
+.course-grid .course-card{height:535px}
+.mobile-nav-label{display:block;grid-column:1/3;padding:8px 4px 3px;color:#9a753d;font-size:8px;text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+.mobile-currency{display:flex;grid-column:1/3;align-items:center;justify-content:space-between;background:#f2f6f3;border-radius:7px;padding:8px 11px;font-size:10px;font-weight:700}
+.mobile-currency select{border:1px solid var(--line);background:#fff;border-radius:5px;padding:5px 8px}
+.mobile-filter-trigger{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1px solid var(--line);background:#fff;color:var(--green);border-radius:8px;padding:11px;margin-bottom:11px;font-size:11px;font-weight:800}
+.mobile-filter-trigger svg{width:15px}
+.catalog-tools.sheet-open{display:flex!important;position:fixed;z-index:120;left:10px;right:10px;bottom:10px;background:#fff;border-radius:16px;padding:45px 15px 16px;box-shadow:0 -10px 50px rgba(13,43,39,.24);overflow:auto;max-height:min(78dvh, 680px);padding-bottom:max(16px, env(safe-area-inset-bottom))}
+.sheet-close{display:grid;place-items:center;position:absolute;right:12px;top:10px;width:28px;height:28px;border:0;background:#edf3ef;border-radius:50%;font-size:18px}
+.module-accordion summary{grid-template-columns:32px 1fr 14px;min-height:52px;gap:7px}
+.module-accordion summary>small{display:none}
+.module-accordion>p{margin-left:32px!important}
+.course-meta{gap:8px}
+.card-action{font-size:9px}
+.mobile-action-bar{position:fixed;display:grid!important;grid-template-columns:1fr 1fr 1.15fr;align-items:center;left:10px;right:10px;z-index:90;background:rgba(255,255,255,.96);border:1px solid #d9e4de;border-radius:14px;padding:6px;box-shadow:0 12px 35px rgba(13,43,39,.2);backdrop-filter:blur(12px);bottom:max(9px, env(safe-area-inset-bottom))}
+.mobile-action-bar>a{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:44px;padding:4px!important;color:#667874!important;font-size:8px;font-weight:800;border-radius:9px}
+.mobile-action-bar>a svg{width:17px;height:17px}
+.mobile-action-bar>a.primary{background:var(--green);color:#fff!important}
+.mobile-action-bar>a:after{display:none!important}
+body{padding-bottom:68px;font-size:14px}
+.footer-grid > .foot-brand,
+  .footer-grid > div:nth-child(4){grid-column:1 / -1}
+.foot-brand > p{max-width:100%;margin:12px 0;font-size:11px;line-height:1.55}
+.footer-grid .contact{margin:7px 0;font-size:10.5px}
+.socials{margin-top:12px}
+button,
+  input,
+  select,
+  textarea{font-size:16px}
+button,
+  select,
+  input:not([type='checkbox']):not([type='radio']),
+  .btn{min-height:44px}
+textarea{min-height:120px}
+.section-head p,
+  .lead,
+  .prose p{line-height:1.65}
+.nav nav,
+  .nav nav.open{left:8px;right:8px;width:auto;border-radius:0 0 14px 14px}
+.nav nav > a,
+  .mobile-currency{min-height:42px}
+.stats-grid div{min-width:0}
+.mission-actions,
+  .center-button{width:100%}
+.about-principles,.values-grid,.editorial-links,.coaching-grid,.admissions-steps,.topic-list,.blog-grid{grid-template-columns:1fr}
+.sponsor-numbers,
+  .profile-facts{display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:14px}
+.sponsor-art,
+  .sponsor-art img{width:100%;height:auto!important}
+.course-carousels .carousel-heading{align-items:center;gap:12px}
+.course-carousels .carousel-heading h3{min-width:0;font-size:18px}
+.course-carousels .carousel-heading > a{flex:0 0 auto;min-height:40px}
+.course-grid .course-card,
+  .carousel-slide .course-card{width:100%;max-width:100%}
+.course-meta span{white-space:normal}
+.course-foot > div,
+  .card-action{min-width:0}
+.requirements{grid-template-columns:1fr}
+.apply-form label{font-size:11px}
+.apply-form input,
+  .apply-form select,
+  .apply-form textarea,
+  .newsletter input,
+  .search input{width:100%;max-width:100%;font-size:16px}
+.form-row,
+  .contact-form .form-row{grid-template-columns:1fr}
+.filterbar,.insight-heading,.newsletter > .container{align-items:stretch}
+.filterbar,
+  .insight-heading{gap:14px}
+.newsletter form button{width:100%}
+.faculty-card,.faculty-card > div,.blog-card{min-width:0}
+.article-cover-wrap,
+  .article-cover{width:100%}
+.next-article a{gap:12px}
+.contact-cards,
+  .sitemap-grid{grid-template-columns:1fr}
+.contact-cards a,
+  .contact-cards a span,
+  .office > div{min-width:0}
+.contact-cards b,
+  .contact-cards small,
+  .office p,
+  footer .contact{overflow-wrap:anywhere}
+}
+
+/* @media (max-width: 550px) */
+@media (max-width: 550px){
+.staff-row{grid-template-columns:1fr}
+.staff-credentials{flex-direction:column}
+.staff-nav button{flex:1}
+.staff-footer{align-items:flex-start}
+}
+
+/* @media (max-width: 420px) */
+@media (max-width: 420px){
+.container{width:calc(100% - 24px)}
+.nav nav,
+  .nav nav.open{grid-template-columns:1fr}
+.mobile-nav-label,
+  .mobile-currency,
+  .nav .nav-cta{grid-column:1}
+.faculty-grid,
+  .select-tools{grid-template-columns:1fr}
+.faculty-photo{height:250px}
+.course-carousels .carousel-slide{flex-basis:91%}
+.stats-grid strong{font-size:21px}
+.sponsor-numbers,
+  .profile-facts{grid-template-columns:1fr}
+.course-foot{padding-inline:15px}
+.card-action{font-size:9px}
+.copyright > span:last-child{display:flex;flex-wrap:wrap;gap:3px 6px}
+}
+
+/* @media (hover:none) and (pointer:coarse) */
+@media (hover:none) and (pointer:coarse){
+.course-card:hover,.faculty-card:hover,.blog-card:hover,.coach-card:hover,.editorial-links > a:hover{transform:none}
+}
+
+/* @media (prefers-reduced-motion:reduce) */
+@media (prefers-reduced-motion:reduce){
+*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
